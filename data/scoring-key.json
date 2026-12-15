@@ -1,0 +1,509 @@
+{
+  "version": "2.0.0-excel-provisional",
+  "source": "Driver_Operator_Behaviour_Assessment.xlsx",
+  "profileCodes": {
+    "D": {
+      "label": "Defensive",
+      "score": 5
+    },
+    "S": {
+      "label": "Safety-Conscious",
+      "score": 4
+    },
+    "T": {
+      "label": "Situational",
+      "score": 3
+    },
+    "R": {
+      "label": "Risk-Taking",
+      "score": 2
+    },
+    "H": {
+      "label": "High-Risk",
+      "score": 1
+    }
+  },
+  "maxScore": 150,
+  "questions": {
+    "1": {
+      "codes": {
+        "A": "R",
+        "B": "D",
+        "C": "S",
+        "D": "T"
+      },
+      "scores": {
+        "A": 2,
+        "B": 5,
+        "C": 4,
+        "D": 3
+      },
+      "dimension": "Time Pressure / Risk Taking",
+      "trigger": "Time Pressure"
+    },
+    "2": {
+      "codes": {
+        "A": "T",
+        "B": "R",
+        "C": "D",
+        "D": "S"
+      },
+      "scores": {
+        "A": 3,
+        "B": 2,
+        "C": 5,
+        "D": 4
+      },
+      "dimension": "Hazard Perception / Overconfidence",
+      "trigger": "Blind Spot"
+    },
+    "3": {
+      "codes": {
+        "A": "S",
+        "B": "S",
+        "C": "R",
+        "D": "D"
+      },
+      "scores": {
+        "A": 4,
+        "B": 4,
+        "C": 2,
+        "D": 5
+      },
+      "dimension": "Defensive / Hazard Anticipation",
+      "trigger": "Pedestrian"
+    },
+    "4": {
+      "codes": {
+        "A": "D",
+        "B": "S",
+        "C": "T",
+        "D": "R"
+      },
+      "scores": {
+        "A": 5,
+        "B": 4,
+        "C": 3,
+        "D": 2
+      },
+      "dimension": "Rule Compliance / Convenience",
+      "trigger": "Convenience"
+    },
+    "5": {
+      "codes": {
+        "A": "R",
+        "B": "D",
+        "C": "S",
+        "D": "T"
+      },
+      "scores": {
+        "A": 2,
+        "B": 5,
+        "C": 4,
+        "D": 3
+      },
+      "dimension": "Familiarity / Overconfidence",
+      "trigger": "Familiarity"
+    },
+    "6": {
+      "codes": {
+        "A": "T",
+        "B": "R",
+        "C": "D",
+        "D": "S"
+      },
+      "scores": {
+        "A": 3,
+        "B": 2,
+        "C": 5,
+        "D": 4
+      },
+      "dimension": "Emotional Control / Risk Taking",
+      "trigger": "Frustration"
+    },
+    "7": {
+      "codes": {
+        "A": "S",
+        "B": "T",
+        "C": "R",
+        "D": "D"
+      },
+      "scores": {
+        "A": 4,
+        "B": 3,
+        "C": 2,
+        "D": 5
+      },
+      "dimension": "Safety Intervention / Peer Influence",
+      "trigger": "Peer Influence"
+    },
+    "8": {
+      "codes": {
+        "A": "D",
+        "B": "S",
+        "C": "R",
+        "D": "H"
+      },
+      "scores": {
+        "A": 5,
+        "B": 4,
+        "C": 2,
+        "D": 1
+      },
+      "dimension": "Distraction Control",
+      "trigger": "Distraction"
+    },
+    "9": {
+      "codes": {
+        "A": "R",
+        "B": "D",
+        "C": "S",
+        "D": "T"
+      },
+      "scores": {
+        "A": 2,
+        "B": 5,
+        "C": 4,
+        "D": 3
+      },
+      "dimension": "Decision Making / Hazard Perception",
+      "trigger": "Obstruction"
+    },
+    "10": {
+      "codes": {
+        "A": "T",
+        "B": "R",
+        "C": "D",
+        "D": "S"
+      },
+      "scores": {
+        "A": 3,
+        "B": 2,
+        "C": 5,
+        "D": 4
+      },
+      "dimension": "Production Pressure / SOP",
+      "trigger": "Production Pressure"
+    },
+    "11": {
+      "codes": {
+        "A": "S",
+        "B": "T",
+        "C": "R",
+        "D": "D"
+      },
+      "scores": {
+        "A": 4,
+        "B": 3,
+        "C": 2,
+        "D": 5
+      },
+      "dimension": "Load Safety / Risk Perception",
+      "trigger": "Load"
+    },
+    "12": {
+      "codes": {
+        "A": "D",
+        "B": "S",
+        "C": "T",
+        "D": "R"
+      },
+      "scores": {
+        "A": 5,
+        "B": 4,
+        "C": 3,
+        "D": 2
+      },
+      "dimension": "Defensive Operating / Pedestrian",
+      "trigger": "Pedestrian"
+    },
+    "13": {
+      "codes": {
+        "A": "R",
+        "B": "D",
+        "C": "S",
+        "D": "T"
+      },
+      "scores": {
+        "A": 2,
+        "B": 5,
+        "C": 4,
+        "D": 3
+      },
+      "dimension": "Hazard Anticipation / Familiarity",
+      "trigger": "Familiarity"
+    },
+    "14": {
+      "codes": {
+        "A": "T",
+        "B": "R",
+        "C": "D",
+        "D": "S"
+      },
+      "scores": {
+        "A": 3,
+        "B": 2,
+        "C": 5,
+        "D": 4
+      },
+      "dimension": "Risk Acceptance / Decision Making",
+      "trigger": "Load"
+    },
+    "15": {
+      "codes": {
+        "A": "S",
+        "B": "T",
+        "C": "R",
+        "D": "D"
+      },
+      "scores": {
+        "A": 4,
+        "B": 3,
+        "C": 2,
+        "D": 5
+      },
+      "dimension": "Defensive / Cooperation",
+      "trigger": "Narrow Area"
+    },
+    "16": {
+      "codes": {
+        "A": "D",
+        "B": "S",
+        "C": "T",
+        "D": "R"
+      },
+      "scores": {
+        "A": 5,
+        "B": 4,
+        "C": 3,
+        "D": 2
+      },
+      "dimension": "SOP Compliance / Social Influence",
+      "trigger": "Shortcut"
+    },
+    "17": {
+      "codes": {
+        "A": "R",
+        "B": "D",
+        "C": "S",
+        "D": "T"
+      },
+      "scores": {
+        "A": 2,
+        "B": 5,
+        "C": 4,
+        "D": 3
+      },
+      "dimension": "Spatial Awareness / Risk Taking",
+      "trigger": "Narrow Area"
+    },
+    "18": {
+      "codes": {
+        "A": "T",
+        "B": "R",
+        "C": "D",
+        "D": "S"
+      },
+      "scores": {
+        "A": 3,
+        "B": 2,
+        "C": 5,
+        "D": 4
+      },
+      "dimension": "Pedestrian Safety / Defensive",
+      "trigger": "Pedestrian"
+    },
+    "19": {
+      "codes": {
+        "A": "S",
+        "B": "T",
+        "C": "R",
+        "D": "D"
+      },
+      "scores": {
+        "A": 4,
+        "B": 3,
+        "C": 2,
+        "D": 5
+      },
+      "dimension": "Self-Awareness / Risk Perception",
+      "trigger": "Load"
+    },
+    "20": {
+      "codes": {
+        "A": "D",
+        "B": "S",
+        "C": "T",
+        "D": "R"
+      },
+      "scores": {
+        "A": 5,
+        "B": 4,
+        "C": 3,
+        "D": 2
+      },
+      "dimension": "Rule Compliance / Risk Acceptance",
+      "trigger": "Speed"
+    },
+    "21": {
+      "codes": {
+        "A": "R",
+        "B": "D",
+        "C": "S",
+        "D": "T"
+      },
+      "scores": {
+        "A": 2,
+        "B": 5,
+        "C": 4,
+        "D": 3
+      },
+      "dimension": "Hazard Perception / Familiarity",
+      "trigger": "Familiarity"
+    },
+    "22": {
+      "codes": {
+        "A": "T",
+        "B": "R",
+        "C": "D",
+        "D": "S"
+      },
+      "scores": {
+        "A": 3,
+        "B": 2,
+        "C": 5,
+        "D": 4
+      },
+      "dimension": "Self-Awareness / Overconfidence",
+      "trigger": "Tight Space"
+    },
+    "23": {
+      "codes": {
+        "A": "S",
+        "B": "T",
+        "C": "R",
+        "D": "D"
+      },
+      "scores": {
+        "A": 4,
+        "B": 3,
+        "C": 2,
+        "D": 5
+      },
+      "dimension": "Communication / Defensive",
+      "trigger": "Reversing"
+    },
+    "24": {
+      "codes": {
+        "A": "D",
+        "B": "S",
+        "C": "T",
+        "D": "R"
+      },
+      "scores": {
+        "A": 5,
+        "B": 4,
+        "C": 3,
+        "D": 2
+      },
+      "dimension": "Blind Spot / Overconfidence",
+      "trigger": "Blind Spot"
+    },
+    "25": {
+      "codes": {
+        "A": "R",
+        "B": "D",
+        "C": "S",
+        "D": "T"
+      },
+      "scores": {
+        "A": 2,
+        "B": 5,
+        "C": 4,
+        "D": 3
+      },
+      "dimension": "Decision Making / Risk Acceptance",
+      "trigger": "Obstruction"
+    },
+    "26": {
+      "codes": {
+        "A": "T",
+        "B": "R",
+        "C": "D",
+        "D": "S"
+      },
+      "scores": {
+        "A": 3,
+        "B": 2,
+        "C": 5,
+        "D": 4
+      },
+      "dimension": "Peer Pressure / Rule Compliance",
+      "trigger": "Peer Pressure"
+    },
+    "27": {
+      "codes": {
+        "A": "S",
+        "B": "T",
+        "C": "R",
+        "D": "D"
+      },
+      "scores": {
+        "A": 4,
+        "B": 3,
+        "C": 2,
+        "D": 5
+      },
+      "dimension": "Safety Ownership / Supervision",
+      "trigger": "Supervision"
+    },
+    "28": {
+      "codes": {
+        "A": "D",
+        "B": "S",
+        "C": "T",
+        "D": "R"
+      },
+      "scores": {
+        "A": 5,
+        "B": 4,
+        "C": 3,
+        "D": 2
+      },
+      "dimension": "Learning / Normalisation of Risk",
+      "trigger": "Previous Success"
+    },
+    "29": {
+      "codes": {
+        "A": "R",
+        "B": "D",
+        "C": "S",
+        "D": "T"
+      },
+      "scores": {
+        "A": 2,
+        "B": 5,
+        "C": 4,
+        "D": 3
+      },
+      "dimension": "Self-Awareness / Risk Management",
+      "trigger": "Fatigue"
+    },
+    "30": {
+      "codes": {
+        "A": "T",
+        "B": "R",
+        "C": "D",
+        "D": "S"
+      },
+      "scores": {
+        "A": 3,
+        "B": 2,
+        "C": 5,
+        "D": 4
+      },
+      "dimension": "Decision Making / Goal Pressure",
+      "trigger": "Time Pressure"
+    }
+  }
+}

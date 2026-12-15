@@ -1,0 +1,24 @@
+# RoadSense V2 — Netlify Deployment Configuration
+[build]
+  command = "node tests/scoring.test.mjs"
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["data/scoring-key.json", "js/config.js", "js/scoring.js"]
+
+# Security headers for static pages
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# Prevent indexing of internal staff assessment portal
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

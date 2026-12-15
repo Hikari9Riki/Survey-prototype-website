@@ -1,0 +1,727 @@
+{
+  "version": "2.0.0-excel",
+  "source": "Driver_Operator_Behaviour_Assessment.xlsx",
+  "totalQuestions": 30,
+  "questions": [
+    {
+      "id": 1,
+      "question": "Anda sedang menuju ke production area. Anda sudah lewat dan production sedang menunggu. Kenderaan di hadapan bergerak perlahan.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kekalkan jarak dan tunggu sehingga keadaan benar-benar selamat."
+        },
+        {
+          "key": "B",
+          "text": "Beri signal/horn dan tunggu peluang yang sesuai."
+        },
+        {
+          "key": "C",
+          "text": "Cari ruang untuk memotong supaya tidak membuang masa."
+        },
+        {
+          "key": "D",
+          "text": "Terus memotong jika nampak ada ruang walaupun agak sempit."
+        }
+      ],
+      "dimension": "Time Pressure / Risk Taking",
+      "trigger": "Time Pressure"
+    },
+    {
+      "id": 2,
+      "question": "Anda perlu reverse dan terdapat material berhampiran yang mengehadkan pandangan belakang.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berhenti dan pastikan kawasan benar-benar clear sebelum reverse."
+        },
+        {
+          "key": "B",
+          "text": "Periksa mirror/camera dan reverse dengan perlahan."
+        },
+        {
+          "key": "C",
+          "text": "Reverse perlahan kerana anda sudah biasa dengan kawasan tersebut."
+        },
+        {
+          "key": "D",
+          "text": "Terus reverse kerana kawasan itu biasanya kosong."
+        }
+      ],
+      "dimension": "Hazard Perception / Overconfidence",
+      "trigger": "Blind Spot"
+    },
+    {
+      "id": 3,
+      "question": "Seorang pedestrian tiba-tiba keluar dari celah dua rack ketika anda sedang bergerak.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berhenti dan beri laluan sehingga pedestrian clear."
+        },
+        {
+          "key": "B",
+          "text": "Perlahankan kenderaan dan bersedia untuk berhenti."
+        },
+        {
+          "key": "C",
+          "text": "Beri horn supaya pedestrian sedar kehadiran anda."
+        },
+        {
+          "key": "D",
+          "text": "Teruskan perjalanan kerana pedestrian sepatutnya lebih berhati-hati."
+        }
+      ],
+      "dimension": "Defensive / Hazard Anticipation",
+      "trigger": "Pedestrian"
+    },
+    {
+      "id": 4,
+      "question": "Anda hanya perlu mengambil sesuatu selama 1–2 minit. Designated parking agak jauh.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Park di designated area walaupun perlu berjalan lebih jauh."
+        },
+        {
+          "key": "B",
+          "text": "Cari kawasan berdekatan yang tidak mengganggu laluan."
+        },
+        {
+          "key": "C",
+          "text": "Berhenti di kawasan kosong kerana hanya sekejap."
+        },
+        {
+          "key": "D",
+          "text": "Berhenti di lokasi paling dekat dengan tujuan."
+        }
+      ],
+      "dimension": "Rule Compliance / Convenience",
+      "trigger": "Convenience"
+    },
+    {
+      "id": 5,
+      "question": "Anda telah menggunakan laluan yang sama setiap hari selama beberapa tahun.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tetap melakukan checking kerana keadaan boleh berubah."
+        },
+        {
+          "key": "B",
+          "text": "Kurangkan kelajuan di kawasan yang diketahui mempunyai hazard."
+        },
+        {
+          "key": "C",
+          "text": "Lebih yakin kerana sudah mengenali laluan tersebut."
+        },
+        {
+          "key": "D",
+          "text": "Kurangkan checking kerana tahu apa yang biasanya ada."
+        }
+      ],
+      "dimension": "Familiarity / Overconfidence",
+      "trigger": "Familiarity"
+    },
+    {
+      "id": 6,
+      "question": "Kenderaan di hadapan beberapa kali berhenti dan menyebabkan perjalanan anda lambat.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kekalkan jarak dan kekal tenang."
+        },
+        {
+          "key": "B",
+          "text": "Kurangkan kelajuan dan beri ruang lebih besar."
+        },
+        {
+          "key": "C",
+          "text": "Beri horn supaya kenderaan bergerak."
+        },
+        {
+          "key": "D",
+          "text": "Cuba memotong sebaik sahaja ada ruang walaupun agak sempit."
+        }
+      ],
+      "dimension": "Emotional Control / Risk Taking",
+      "trigger": "Frustration"
+    },
+    {
+      "id": 7,
+      "question": "Anda melihat rakan melakukan reverse tanpa checking penuh dan berkata: 'Aku dah biasa buat macam ni.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tegur dan minta dia pastikan kawasan clear."
+        },
+        {
+          "key": "B",
+          "text": "Ingatkan secara baik supaya lebih berhati-hati."
+        },
+        {
+          "key": "C",
+          "text": "Biarkan kerana dia berpengalaman."
+        },
+        {
+          "key": "D",
+          "text": "Anggap tidak menjadi masalah selagi belum berlaku accident."
+        }
+      ],
+      "dimension": "Safety Intervention / Peer Influence",
+      "trigger": "Peer Influence"
+    },
+    {
+      "id": 8,
+      "question": "Anda menerima notification telefon ketika sedang memandu dan hanya tinggal beberapa meter sebelum destinasi.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Abaikan sehingga kenderaan diparkir dengan selamat."
+        },
+        {
+          "key": "B",
+          "text": "Tunggu sehingga berhenti sepenuhnya sebelum melihat telefon."
+        },
+        {
+          "key": "C",
+          "text": "Lihat notification dengan cepat jika keadaan nampak clear."
+        },
+        {
+          "key": "D",
+          "text": "Periksa telefon kerana perjalanan hanya tinggal beberapa meter."
+        }
+      ],
+      "dimension": "Distraction Control",
+      "trigger": "Distraction"
+    },
+    {
+      "id": 9,
+      "question": "Laluan yang biasanya kosong tiba-tiba mempunyai material trolley.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berhenti dan tentukan laluan alternatif yang selamat."
+        },
+        {
+          "key": "B",
+          "text": "Perlahankan kenderaan dan pastikan clearance mencukupi."
+        },
+        {
+          "key": "C",
+          "text": "Cuba lalu dengan berhati-hati kerana masih ada sedikit ruang."
+        },
+        {
+          "key": "D",
+          "text": "Teruskan kerana anda hanya perlu melepasi trolley tersebut."
+        }
+      ],
+      "dimension": "Decision Making / Hazard Perception",
+      "trigger": "Obstruction"
+    },
+    {
+      "id": 10,
+      "question": "Production sedang mengejar target dan anda diminta mempercepatkan movement.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kekalkan kaedah kerja selamat walaupun mengambil sedikit masa."
+        },
+        {
+          "key": "B",
+          "text": "Tingkatkan pace tetapi masih dalam keadaan terkawal."
+        },
+        {
+          "key": "C",
+          "text": "Ambil beberapa shortcut yang dirasakan tidak berbahaya."
+        },
+        {
+          "key": "D",
+          "text": "Utamakan kelajuan supaya target dapat dicapai."
+        }
+      ],
+      "dimension": "Production Pressure / SOP",
+      "trigger": "Production Pressure"
+    },
+    {
+      "id": 11,
+      "question": "Load forklift menghalang sebahagian pandangan ke hadapan.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Turunkan load ke tahap selamat sebelum bergerak."
+        },
+        {
+          "key": "B",
+          "text": "Bergerak perlahan dan pastikan laluan clear."
+        },
+        {
+          "key": "C",
+          "text": "Bergerak kerana laluan tersebut sudah biasa digunakan."
+        },
+        {
+          "key": "D",
+          "text": "Teruskan kerana jaraknya hanya pendek."
+        }
+      ],
+      "dimension": "Load Safety / Risk Perception",
+      "trigger": "Load"
+    },
+    {
+      "id": 12,
+      "question": "Anda perlu reverse forklift/elecport di kawasan yang terdapat pedestrian (pejalan kaki) activity.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berhenti dan pastikan kawasan clear sebelum reverse."
+        },
+        {
+          "key": "B",
+          "text": "Check mirror/camera dan reverse perlahan."
+        },
+        {
+          "key": "C",
+          "text": "Hon dan terus reverse dengan berhati-hati."
+        },
+        {
+          "key": "D",
+          "text": "Reverse kerana pedestrian sepatutnya menyedari forklift sedang bergerak."
+        }
+      ],
+      "dimension": "Defensive Operating / Pedestrian",
+      "trigger": "Pedestrian"
+    },
+    {
+      "id": 13,
+      "question": "Anda menghampiri blind corner menggunakan forklift.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kurangkan kelajuan, hon jika diperlukan dan pastikan laluan clear."
+        },
+        {
+          "key": "B",
+          "text": "Slow down dan bersedia untuk berhenti."
+        },
+        {
+          "key": "C",
+          "text": "Hon sekali dan teruskan perjalanan."
+        },
+        {
+          "key": "D",
+          "text": "Teruskan kerana anda melalui corner tersebut setiap hari."
+        }
+      ],
+      "dimension": "Hazard Anticipation / Familiarity",
+      "trigger": "Familiarity"
+    },
+    {
+      "id": 14,
+      "question": "Anda mendapati load sedikit tidak stabil tetapi masih boleh dibawa.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berhenti dan betulkan load sebelum bergerak."
+        },
+        {
+          "key": "B",
+          "text": "Pastikan load dikawal dan bergerak dengan perlahan."
+        },
+        {
+          "key": "C",
+          "text": "Bawa perlahan kerana jarak hanya dekat."
+        },
+        {
+          "key": "D",
+          "text": "Teruskan kerana load masih belum jatuh."
+        }
+      ],
+      "dimension": "Risk Acceptance / Decision Making",
+      "trigger": "Load"
+    },
+    {
+      "id": 15,
+      "question": "Forklift/Elecport lain datang dari arah bertentangan di laluan yang sempit.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berhenti di kawasan yang sesuai dan beri laluan."
+        },
+        {
+          "key": "B",
+          "text": "Perlahankan dan pastikan clearance mencukupi."
+        },
+        {
+          "key": "C",
+          "text": "Terus bergerak perlahan dan harap kedua-duanya boleh lepas."
+        },
+        {
+          "key": "D",
+          "text": "Teruskan kerana anda lebih hampir kepada destinasi."
+        }
+      ],
+      "dimension": "Defensive / Cooperation",
+      "trigger": "Narrow Area"
+    },
+    {
+      "id": 16,
+      "question": "Laluan rasmi lebih jauh tetapi terdapat shortcut yang biasa digunakan oleh beberapa pemandu.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gunakan designated route."
+        },
+        {
+          "key": "B",
+          "text": "Gunakan shortcut hanya jika benar-benar clear dan dibenarkan."
+        },
+        {
+          "key": "C",
+          "text": "Gunakan shortcut kerana operator lain juga menggunakannya."
+        },
+        {
+          "key": "D",
+          "text": "Gunakan shortcut kerana ia menjimatkan masa."
+        }
+      ],
+      "dimension": "SOP Compliance / Social Influence",
+      "trigger": "Shortcut"
+    },
+    {
+      "id": 17,
+      "question": "Anda membawa elecport melalui laluan sempit.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berhenti jika clearance tidak mencukupi dan cari alternatif."
+        },
+        {
+          "key": "B",
+          "text": "Perlahankan dan pastikan clearance selamat."
+        },
+        {
+          "key": "C",
+          "text": "Cuba melalui kerana nampak masih boleh lepas."
+        },
+        {
+          "key": "D",
+          "text": "Teruskan kerana anda pernah melalui kawasan tersebut sebelum ini."
+        }
+      ],
+      "dimension": "Spatial Awareness / Risk Taking",
+      "trigger": "Narrow Area"
+    },
+    {
+      "id": 18,
+      "question": "Seorang pedestrian sedang melintas di hadapan elecport.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berhenti sepenuhnya sehingga pedestrian clear."
+        },
+        {
+          "key": "B",
+          "text": "Slow down dan bersedia untuk berhenti."
+        },
+        {
+          "key": "C",
+          "text": "Beri horn supaya pedestrian mempercepatkan langkah."
+        },
+        {
+          "key": "D",
+          "text": "Terus bergerak perlahan kerana pedestrian sudah nampak elecport."
+        }
+      ],
+      "dimension": "Pedestrian Safety / Defensive",
+      "trigger": "Pedestrian"
+    },
+    {
+      "id": 19,
+      "question": "Load elecport agak berat dan menyebabkan kawalan terasa berbeza daripada biasa.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berhenti dan assess keadaan sebelum meneruskan."
+        },
+        {
+          "key": "B",
+          "text": "Perlahankan kelajuan dan tingkatkan jarak."
+        },
+        {
+          "key": "C",
+          "text": "Teruskan tetapi lebih berhati-hati."
+        },
+        {
+          "key": "D",
+          "text": "Teruskan kerana anda sudah biasa membawa load tersebut."
+        }
+      ],
+      "dimension": "Self-Awareness / Risk Perception",
+      "trigger": "Load"
+    },
+    {
+      "id": 20,
+      "question": "Anda menggunakan elecport dan tiada orang di laluan tersebut.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kekalkan speed yang ditetapkan."
+        },
+        {
+          "key": "B",
+          "text": "Bergerak mengikut keadaan laluan tetapi masih terkawal."
+        },
+        {
+          "key": "C",
+          "text": "Bergerak lebih laju sedikit kerana laluan kosong."
+        },
+        {
+          "key": "D",
+          "text": "Tingkatkan speed kerana tiada orang di kawasan tersebut."
+        }
+      ],
+      "dimension": "Rule Compliance / Risk Acceptance",
+      "trigger": "Speed"
+    },
+    {
+      "id": 21,
+      "question": "Anda reverse kereta di parking area dan terdapat kenderaan di sebelah.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Periksa sekeliling sebelum dan semasa reverse."
+        },
+        {
+          "key": "B",
+          "text": "Gunakan mirror/camera dan reverse perlahan."
+        },
+        {
+          "key": "C",
+          "text": "Reverse perlahan kerana sudah biasa dengan parking tersebut."
+        },
+        {
+          "key": "D",
+          "text": "Terus reverse kerana ruang kelihatan mencukupi."
+        }
+      ],
+      "dimension": "Hazard Perception / Familiarity",
+      "trigger": "Familiarity"
+    },
+    {
+      "id": 22,
+      "question": "Parking space agak sempit tetapi kereta anda masih boleh masuk.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cari parking lain jika clearance tidak selesa."
+        },
+        {
+          "key": "B",
+          "text": "Masuk perlahan-lahan dengan checking berterusan."
+        },
+        {
+          "key": "C",
+          "text": "Cuba masuk kerana anda yakin boleh."
+        },
+        {
+          "key": "D",
+          "text": "Teruskan walaupun perlu membuat beberapa kali adjustment tanpa meminta bantuan."
+        }
+      ],
+      "dimension": "Self-Awareness / Overconfidence",
+      "trigger": "Tight Space"
+    },
+    {
+      "id": 23,
+      "question": "Lorry perlu reverse ke loading bay dan terdapat beberapa pekerja berhampiran.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berhenti dan pastikan komunikasi/spotter arrangement jelas sebelum reverse."
+        },
+        {
+          "key": "B",
+          "text": "Reverse perlahan sambil memastikan kawasan clear."
+        },
+        {
+          "key": "C",
+          "text": "Hon dan mula reverse secara perlahan."
+        },
+        {
+          "key": "D",
+          "text": "Reverse kerana pekerja di situ boleh melihat lorry."
+        }
+      ],
+      "dimension": "Communication / Defensive",
+      "trigger": "Reversing"
+    },
+    {
+      "id": 24,
+      "question": "Anda memandu lorry dan hendak membuat turning di kawasan yang mempunyai blind spot.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kurangkan speed dan pastikan kawasan blind spot dikawal sebelum turning."
+        },
+        {
+          "key": "B",
+          "text": "Slow down dan gunakan mirror yang tersedia."
+        },
+        {
+          "key": "C",
+          "text": "Beri horn dan teruskan turning."
+        },
+        {
+          "key": "D",
+          "text": "Teruskan kerana anda sudah biasa mengendalikan lorry tersebut."
+        }
+      ],
+      "dimension": "Blind Spot / Overconfidence",
+      "trigger": "Blind Spot"
+    },
+    {
+      "id": 25,
+      "question": "Anda tiba di loading area tetapi terdapat material menghalang sebahagian laluan.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berhenti dan pastikan obstruction dialihkan/route dikawal."
+        },
+        {
+          "key": "B",
+          "text": "Cari laluan alternatif yang lebih selamat."
+        },
+        {
+          "key": "C",
+          "text": "Cuba lalu jika masih terdapat ruang."
+        },
+        {
+          "key": "D",
+          "text": "Teruskan kerana lorry masih boleh melepasi obstruction."
+        }
+      ],
+      "dimension": "Decision Making / Risk Acceptance",
+      "trigger": "Obstruction"
+    },
+    {
+      "id": 26,
+      "question": "Rakan meminta anda melakukan sesuatu di luar kaedah biasa kerana katanya: 'Sekali ni saja.'",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tolak dan gunakan kaedah yang betul."
+        },
+        {
+          "key": "B",
+          "text": "Tanya dahulu sama ada kaedah tersebut dibenarkan."
+        },
+        {
+          "key": "C",
+          "text": "Pertimbangkan jika risikonya nampak rendah."
+        },
+        {
+          "key": "D",
+          "text": "Setuju kerana hanya sekali."
+        }
+      ],
+      "dimension": "Peer Pressure / Rule Compliance",
+      "trigger": "Peer Pressure"
+    },
+    {
+      "id": 27,
+      "question": "Anda mendapati tiada supervisor di kawasan tersebut.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Teruskan mengikut SOP seperti biasa."
+        },
+        {
+          "key": "B",
+          "text": "Teruskan tetapi pastikan semua basic safety requirements dipenuhi."
+        },
+        {
+          "key": "C",
+          "text": "Ambil sedikit shortcut kerana tiada siapa memerhati."
+        },
+        {
+          "key": "D",
+          "text": "Gunakan kaedah paling cepat kerana tiada supervisor."
+        }
+      ],
+      "dimension": "Safety Ownership / Supervision",
+      "trigger": "Supervision"
+    },
+    {
+      "id": 28,
+      "question": "Anda pernah melakukan sesuatu dengan cara yang tidak mengikut kaedah standard dan tiada apa-apa berlaku. Situasi yang sama berlaku lagi.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kembali kepada kaedah standard kerana keadaan boleh berubah."
+        },
+        {
+          "key": "B",
+          "text": "Gunakan kaedah selamat dan assess keadaan dahulu."
+        },
+        {
+          "key": "C",
+          "text": "Ulang cara lama kerana sebelum ini berjaya."
+        },
+        {
+          "key": "D",
+          "text": "Terus gunakan cara tersebut kerana terbukti boleh dilakukan."
+        }
+      ],
+      "dimension": "Learning / Normalisation of Risk",
+      "trigger": "Previous Success"
+    },
+    {
+      "id": 29,
+      "question": "Anda mula rasa kurang fokus ketika melakukan driving/operating task.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berhenti di tempat selamat dan ambil tindakan yang sesuai sebelum meneruskan."
+        },
+        {
+          "key": "B",
+          "text": "Kurangkan pace dan tingkatkan perhatian."
+        },
+        {
+          "key": "C",
+          "text": "Teruskan kerana kerja hampir selesai."
+        },
+        {
+          "key": "D",
+          "text": "Teruskan kerana anda masih boleh tahan."
+        }
+      ],
+      "dimension": "Self-Awareness / Risk Management",
+      "trigger": "Fatigue"
+    },
+    {
+      "id": 30,
+      "question": "Anda hampir sampai ke destinasi apabila mendapati laluan terakhir mempunyai obstruction. Laluan alternatif memerlukan tambahan beberapa minit.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berhenti dan gunakan laluan alternatif yang selamat."
+        },
+        {
+          "key": "B",
+          "text": "Assess keadaan dan pilih laluan yang mempunyai risiko lebih rendah."
+        },
+        {
+          "key": "C",
+          "text": "Cuba melepasi obstruction dengan berhati-hati kerana sudah hampir sampai."
+        },
+        {
+          "key": "D",
+          "text": "Teruskan kerana tinggal sedikit sahaja lagi."
+        }
+      ],
+      "dimension": "Decision Making / Goal Pressure",
+      "trigger": "Time Pressure"
+    }
+  ]
+}

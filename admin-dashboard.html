@@ -3,120 +3,348 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Dashboard — RoadSense</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <title>Analytics Dashboard — RoadSense V3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/roadquest.css" />
 </head>
-<body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-logo">🚗</span>
-        <span>RoadSense Admin</span>
-      </a>
-      <nav class="topbar-links">
-        <span class="muted" id="admin-identity" style="font-size:14px;"></span>
-        <button class="btn btn-outline btn-sm" id="logout-btn">Logout</button>
-      </nav>
+<body class="dashboard-body">
+  <!-- Top Bar (RoadQuest Clean Light-Mode SaaS) -->
+  <header class="topbar no-print">
+    <div style="padding:0 20px;" class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button type="button" class="btn btn-ghost btn-sm mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+          <span data-rq-icon="menu" data-rq-cls="icon"></span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm desktop-collapse-btn" id="sidebar-collapse-btn" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <span data-rq-icon="panelLeft" data-rq-cls="icon"></span>
+        </button>
+        <a href="index.html" class="brand" aria-label="RoadSense V3 Home">
+          <span class="brand-mark" data-rq-icon="brand"></span>
+          <span>RoadSense</span>
+          <span class="brand-tag">Analytics</span>
+        </a>
+      </div>
+
+      <div class="topbar-links">
+        <span class="badge badge-amber" id="storage-mode-badge">Local Demo Storage</span>
+        <span id="admin-identity" style="font-size:13.5px;color:var(--text-muted);font-weight:600;"></span>
+        <button type="button" class="btn btn-outline btn-sm" id="logout-btn">
+          <span data-rq-icon="logout" data-rq-cls="icon icon-sm"></span>
+          Logout
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="admin-layout">
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <div class="sidebar-link active" data-view="summary">📊 Summary</div>
-        <div class="sidebar-link" data-view="individual">👥 Individual Results</div>
-        <div class="sidebar-link" id="report-link">📄 Generate Report</div>
-        <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
-        <div class="sidebar-link" id="sample-data-link">🧪 Load Sample Data</div>
-        <div class="sidebar-link" id="clear-data-link" style="color:#dc2626;">🗑️ Clear All Data</div>
-      </aside>
+  <div class="dashboard-shell" id="dashboard-shell">
+    <!-- Collapsible Sidebar (Preserved from RoadQuest) -->
+    <aside class="dash-sidebar no-print" id="dash-sidebar" aria-label="Dashboard navigation">
+      <div class="dash-nav-group-label">Analytics</div>
+      <button type="button" class="dash-nav-btn active" data-view="summary" title="Summary Overview">
+        <span data-rq-icon="chart" data-rq-cls="icon"></span>
+        <span class="dash-nav-text">Summary Overview</span>
+      </button>
+      <button type="button" class="dash-nav-btn" data-view="individual" title="Individual Results">
+        <span data-rq-icon="users" data-rq-cls="icon"></span>
+        <span class="dash-nav-text">Individual Results</span>
+      </button>
+      <button type="button" class="dash-nav-btn" data-view="qrcode" title="QR Code Access">
+        <span data-rq-icon="qr" data-rq-cls="icon"></span>
+        <span class="dash-nav-text">QR Code Access</span>
+      </button>
+      <button type="button" class="dash-nav-btn" data-view="report" title="Printable Report">
+        <span data-rq-icon="fileText" data-rq-cls="icon"></span>
+        <span class="dash-nav-text">Printable Report</span>
+      </button>
 
-      <!-- Content -->
-      <section style="min-width:0;">
-        <div class="flex-between mb-20" style="flex-wrap:wrap;gap:12px;">
-          <h1 class="section-title" id="view-title">Summary</h1>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn btn-outline btn-sm" id="export-csv">⬇️ Export CSV</button>
-            <button class="btn btn-outline btn-sm" id="export-xlsx">⬇️ Export Excel (.xlsx)</button>
+      <div class="dash-nav-group-label" style="margin-top:12px;">Demo &amp; Local Data</div>
+      <button type="button" class="dash-nav-btn" id="toggle-demo-btn" title="Include or hide synthetic demo data">
+        <span data-rq-icon="database" data-rq-cls="icon"></span>
+        <span class="dash-nav-text" id="toggle-demo-label">Include Demo Data</span>
+      </button>
+      <button type="button" class="dash-nav-btn" id="load-demo-btn" title="Generate 12 synthetic demo assessments">
+        <span data-rq-icon="refresh" data-rq-cls="icon"></span>
+        <span class="dash-nav-text">Generate Synthetic Demo</span>
+      </button>
+      <button type="button" class="dash-nav-btn danger" id="clear-demo-btn" title="Clear synthetic demo data">
+        <span data-rq-icon="trash" data-rq-cls="icon"></span>
+        <span class="dash-nav-text">Clear Demo Data</span>
+      </button>
+
+      <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px;">
+        <a href="survey.html" class="dash-nav-btn" title="Open Public Assessment">
+          <span data-rq-icon="compass" data-rq-cls="icon"></span>
+          <span class="dash-nav-text">Public Assessment</span>
+        </a>
+        <div class="dash-nav-text" style="padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);font-size:12px;color:var(--text-muted);">
+          <strong style="color:var(--primary);display:block;margin-bottom:3px;" id="sidebar-storage-title">Local Demo Storage</strong>
+          <span id="sidebar-storage-desc">Browser <code>localStorage</code> only until Supabase + Netlify Functions are configured.</span>
+          <div style="margin-top:10px;">
+            <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer" class="netlify-badge">
+              <span class="netlify-dot" aria-hidden="true"></span>
+              Powered by Netlify
+            </a>
           </div>
         </div>
+      </div>
+    </aside>
 
-        <!-- Summary view -->
-        <div id="view-summary">
-          <div class="stat-grid">
-            <div class="stat-card"><div class="stat-label">Total Respondents</div><div class="stat-value" id="stat-total">0</div></div>
-            <div class="stat-card"><div class="stat-label">Avg. Age</div><div class="stat-value" id="stat-age">–</div></div>
-            <div class="stat-card"><div class="stat-label">Car Drivers</div><div class="stat-value" id="stat-car">0</div></div>
-            <div class="stat-card"><div class="stat-label">Motorcycle Riders</div><div class="stat-value" id="stat-bike">0</div></div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">🏆 Average category distribution (all respondents)</div>
-            <p class="card-subtitle">Mean percentage each respondent scored per driving style.</p>
-            <div id="summary-bars" class="result-bars"></div>
-            <div id="summary-empty" class="alert alert-info hidden">No responses yet. Load sample data or submit a survey first.</div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">🔝 Most common top style</div>
-            <p id="summary-top-cat" style="font-size:20px;font-weight:700;" class="muted">–</p>
-          </div>
+    <!-- Main Workspace -->
+    <main class="dash-main">
+      <div class="dash-header no-print">
+        <div>
+          <h1 id="view-title" style="font-size:26px;color:var(--primary);">Summary Overview</h1>
+          <p id="view-subtitle" style="font-size:14px;color:var(--text-muted);margin-top:2px;">
+            Road Safety Program — Driver &amp; Operator Behaviour Assessment analytics.
+          </p>
         </div>
 
-        <!-- Individual view -->
-        <div id="view-individual" class="hidden">
-          <div class="card">
-            <div class="card-title">Respondent list</div>
-            <p class="card-subtitle">Click any row to see full details.</p>
-            <div class="table-wrap">
-              <table id="individual-table">
-                <thead>
-                  <tr>
-                    <th>Name</th><th>Age</th><th>Vehicle</th><th>Top Style</th>
-                    <th>🛡️</th><th>🎲</th><th>😤</th><th>⚡</th><th>🐢</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="print-quick-btn">
+            <span data-rq-icon="printer" data-rq-cls="icon icon-sm"></span>
+            Print Report
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="export-xlsx-btn">
+            <span data-rq-icon="download" data-rq-cls="icon icon-sm"></span>
+            Export Excel (4 Sheets)
+          </button>
+        </div>
+      </div>
+
+      <!-- Demo Separation Notice -->
+      <div id="demo-active-banner" class="alert alert-warn no-print hidden" style="margin-bottom:18px;">
+        <span data-rq-icon="info" data-rq-cls="icon icon-sm" style="margin-top:2px;"></span>
+        <span><strong>Synthetic Demo Data Included:</strong> Demonstration records are currently shown alongside local submissions. Click <em>Hide Demo Data</em> in the sidebar to view only real submissions.</span>
+      </div>
+
+      <!-- ==================== VIEW 1: SUMMARY OVERVIEW ==================== -->
+      <section id="view-summary" class="no-print">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span>Completed Assessments</span>
+              <span class="kpi-icon" data-rq-icon="users" data-rq-cls="icon icon-sm"></span>
             </div>
-            <div id="individual-empty" class="alert alert-info hidden mt-10">No responses yet.</div>
+            <div class="kpi-value tabular" id="stat-total">0</div>
+            <div class="kpi-sub">Total submissions</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span>Average Score</span>
+              <span class="kpi-icon" data-rq-icon="chart" data-rq-cls="icon icon-sm"></span>
+            </div>
+            <div class="kpi-value tabular" id="stat-avg-score">—</div>
+            <div class="kpi-sub">Out of 150 points</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span>Average Percentage</span>
+              <span class="kpi-icon" data-rq-icon="compass" data-rq-cls="icon icon-sm"></span>
+            </div>
+            <div class="kpi-value tabular" id="stat-avg-pct">—</div>
+            <div class="kpi-sub">Mean assessment score</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span>Defensive &amp; Safety-Conscious</span>
+              <span class="kpi-icon" data-rq-icon="defensive" data-rq-cls="icon icon-sm"></span>
+            </div>
+            <div class="kpi-value tabular" id="stat-safe-share">—</div>
+            <div class="kpi-sub">Score ≥ 105 / 150</div>
+          </div>
+        </div>
+
+        <div id="summary-empty" class="alert alert-info hidden" style="margin-bottom:20px;">
+          <span data-rq-icon="info" data-rq-cls="icon icon-sm" style="margin-top:2px;"></span>
+          <span>No assessment responses yet. Click <strong>Generate Synthetic Demo</strong> in the sidebar or complete <a href="survey.html" style="text-decoration:underline;font-weight:600;">survey.html</a> to populate analytics.</span>
+        </div>
+
+        <!-- Row 1: Provisional 5-Band Distribution + Shift Breakdown Donut -->
+        <div class="charts-grid">
+          <div class="dash-card">
+            <h2 class="dash-card-title">Behaviour Classification Distribution (Provisional)</h2>
+            <p class="dash-card-sub">Count and percentage of staff across the 5 Excel workbook score bands.</p>
+            <div id="classification-bars" class="breakdown-list"></div>
+          </div>
+
+          <div class="dash-card">
+            <h2 class="dash-card-title">Shift-Level Summary (A, B, N)</h2>
+            <p class="dash-card-sub">Distribution and mean score by operational shift.</p>
+            <div id="shift-donut-wrap" class="mini-donut-wrap"></div>
+          </div>
+        </div>
+
+        <!-- Row 2: 10-Group Behaviour Trigger Analysis -->
+        <div class="dash-card" style="margin-bottom:20px;">
+          <h2 class="dash-card-title">Average Behaviour Trigger Analysis (10 Groups)</h2>
+          <p class="dash-card-sub">Mean score and percentage across all 10 trigger categories defined in the workbook Dashboard.</p>
+          <div id="trigger-summary-bars" class="trigger-grid-2"></div>
+        </div>
+
+        <!-- Row 3: Department-Level Summary -->
+        <div class="dash-card">
+          <h2 class="dash-card-title">Department-Level Assessment Summary</h2>
+          <p class="dash-card-sub">Submission count, share, and average score per Shop / Department.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Shop / Department</th>
+                  <th>Respondents</th>
+                  <th>Share</th>
+                  <th>Avg Score (/150)</th>
+                  <th>Avg %</th>
+                </tr>
+              </thead>
+              <tbody id="dept-summary-body"></tbody>
+            </table>
           </div>
         </div>
       </section>
-    </div>
-  </main>
 
-  <!-- Detail modal -->
-  <div class="modal-overlay" id="detail-modal">
-    <div class="modal">
+      <!-- ==================== VIEW 2: INDIVIDUAL RESULTS ==================== -->
+      <section id="view-individual" class="hidden no-print">
+        <div class="dash-card">
+          <div class="table-toolbar">
+            <input
+              type="search"
+              id="table-search"
+              class="input table-search"
+              placeholder="Search by name, employee ID, phone, or department..."
+              aria-label="Search respondents"
+            />
+            <select id="filter-dept" class="filter-select" aria-label="Filter by department">
+              <option value="">All Departments</option>
+            </select>
+            <select id="filter-shift" class="filter-select" aria-label="Filter by shift">
+              <option value="">All Shifts</option>
+              <option value="A">Shift A</option>
+              <option value="B">Shift B</option>
+              <option value="N">Shift N</option>
+            </select>
+            <select id="filter-class" class="filter-select" aria-label="Filter by classification">
+              <option value="">All Classifications</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Full Name</th>
+                  <th>Employee ID</th>
+                  <th>Shop / Department</th>
+                  <th>Shift</th>
+                  <th>Phone</th>
+                  <th>Score</th>
+                  <th>%</th>
+                  <th>Classification</th>
+                  <th>Submitted</th>
+                  <th>Inspect</th>
+                </tr>
+              </thead>
+              <tbody id="respondents-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="individual-empty" class="alert alert-info hidden" style="margin-top:14px;">
+            No matching submissions found.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: QR CODE ACCESS ==================== -->
+      <section id="view-qrcode" class="hidden no-print">
+        <div class="charts-grid-even">
+          <div class="dash-card">
+            <h2 class="dash-card-title">Staff Assessment QR Code</h2>
+            <p class="dash-card-sub">Scans directly to the respondent assessment page (never the admin portal).</p>
+            <div class="qr-card-wrap">
+              <div class="qr-canvas-box" id="qr-code-container" aria-label="QR Code for RoadSense V3 Survey"></div>
+              <div class="qr-url-pill" id="qr-active-url"></div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                <button type="button" class="btn btn-primary btn-sm" id="qr-download-btn">
+                  <span data-rq-icon="download" data-rq-cls="icon icon-sm"></span>
+                  Download QR (PNG)
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="qr-print-btn">
+                  <span data-rq-icon="printer" data-rq-cls="icon icon-sm"></span>
+                  Print QR Poster
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <h2 class="dash-card-title">Deployment URL Configuration</h2>
+            <p class="dash-card-sub">Update once the confirmed Netlify URL is ready.</p>
+            <p style="font-size:14px;color:var(--text-muted);line-height:1.65;margin-bottom:16px;">
+              By default, the QR code uses <code>deploymentUrl</code> from <code>js/config.js</code> or the active browser address. Preview a custom Netlify assessment URL below before saving it in <code>js/config.js</code>.
+            </p>
+            <div class="field" style="margin-bottom:14px;">
+              <label for="qr-url-input">Respondent Assessment URL</label>
+              <input type="url" id="qr-url-input" class="input" placeholder="https://your-site.netlify.app/survey.html" />
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="qr-update-btn">Update QR Preview</button>
+
+            <div class="alert alert-info" style="margin-top:20px;font-size:13px;">
+              <span data-rq-icon="info" data-rq-cls="icon icon-sm" style="margin-top:2px;"></span>
+              <span><strong>Safety Check:</strong> Links pointing to <code>admin-dashboard.html</code> or <code>admin-login.html</code> are blocked automatically.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: PRINTABLE REPORT ==================== -->
+      <section id="view-report" class="hidden">
+        <div class="dash-card no-print" style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;color:var(--text);">
+            <input type="checkbox" id="print-include-pii" />
+            <span>Include individual employee details table in printed report (excluded by default for staff privacy)</span>
+          </label>
+          <button type="button" class="btn btn-primary btn-sm" id="report-print-btn">
+            <span data-rq-icon="printer" data-rq-cls="icon icon-sm"></span>
+            Print / Save as PDF
+          </button>
+        </div>
+
+        <article class="dash-card print-report" id="printable-report-body"></article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Respondent Detail Side Drawer (Preserved RoadQuest Drawer Pattern) -->
+  <div class="drawer-overlay no-print" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-name">
+    <div class="drawer-panel" style="width:min(680px, 100vw);">
       <div class="modal-header">
-        <h3 id="detail-name">Respondent</h3>
-        <button class="modal-close" id="detail-close">&times;</button>
+        <div>
+          <h2 id="drawer-name" style="font-size:20px;color:var(--primary);">Submission Details</h2>
+          <div id="drawer-meta" style="font-size:13px;color:var(--text-muted);margin-top:2px;"></div>
+        </div>
+        <button type="button" class="modal-close" id="drawer-close" aria-label="Close details">&times;</button>
       </div>
-      <div id="detail-body"></div>
+      <div id="drawer-body"></div>
     </div>
   </div>
 
-  <!-- Report modal -->
-  <div class="modal-overlay" id="report-modal">
-    <div class="modal" style="max-width:700px;">
-      <div class="modal-header">
-        <h3>📄 Survey Report</h3>
-        <button class="modal-close" id="report-close">&times;</button>
-      </div>
-      <div id="report-preview"></div>
-      <div class="flex-between mt-20">
-        <button class="btn btn-outline" id="report-close2">Close</button>
-        <button class="btn btn-primary" id="report-print">🖨️ Print / Save PDF</button>
-      </div>
-    </div>
-  </div>
+  <div id="toast-container" class="no-print" aria-live="assertive"></div>
 
-  <div id="toast-container"></div>
+  <!-- SheetJS (4-Sheet Excel Export) & QRCode.js -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-  <script src="js/data.js"></script>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
-  <script src="js/admin.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/questionnaire.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/dashboard.js"></script>
 </body>
 </html>
