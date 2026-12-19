@@ -1,5 +1,5 @@
 /* ============================================================================
- * RoadSense V2 — Netlify Function: Protected Get Submissions
+ * RoadSense V4 — Netlify Function: Protected Get Submissions
  *
  * Verifies signed admin bearer token before fetching staff assessment records
  * from Supabase PostgreSQL.
@@ -43,7 +43,7 @@ exports.handler = async function (event) {
   }
 
   const queryRes = await fetch(
-    supabaseUrl.replace(/\/+$/, '') + '/rest/v1/roadsense_v2_assessments?select=*&order=submitted_at.desc',
+    supabaseUrl.replace(/\/+$/, '') + '/rest/v1/roadsense_v4_assessments?select=*&order=submitted_at.desc',
     {
       headers: {
         apikey: supabaseKey,
@@ -66,10 +66,15 @@ exports.handler = async function (event) {
       respondent: {
         fullName: row.full_name,
         employeeId: row.employee_id,
+        position: row.position,
+        positionOther: row.position_other || '',
+        positionLabel: row.position_label || row.position,
         department: row.department,
+        departmentOther: row.department_other || '',
         departmentLabel: row.department_label || row.department,
         shift: row.shift,
-        phoneNumber: row.phone_number
+        shiftOther: row.shift_other || '',
+        shiftLabel: row.shift_label || row.shift
       },
       questionnaireVersion: row.questionnaire_version,
       scoringVersion: row.scoring_version,

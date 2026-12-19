@@ -1,27 +1,32 @@
 -- ============================================================================
--- RoadSense V2 — Recommended Centralized PostgreSQL / Supabase Schema
--- Run inside Supabase SQL Editor once centralized persistence is approved.
+-- RoadSense V4 — Centralized PostgreSQL / Supabase Schema
+-- Driver Behaviour & Risk Profiling (Road Safety Program)
 -- ============================================================================
 
-create table if not exists public.roadsense_v2_assessments (
+create table if not exists public.roadsense_v4_assessments (
   id uuid primary key default gen_random_uuid(),
   submission_id text not null unique,
   submission_token text unique,
   submitted_at timestamptz not null default now(),
 
-  -- Section A: Employee Details (stored as TEXT to preserve leading zeros)
+  -- Bahagian A: Maklumat Pekerja (stored as TEXT to preserve leading zeros)
   full_name text not null,
   employee_id text not null,
+  position text not null,
+  position_other text,
+  position_label text,
   department text not null,
+  department_other text,
   department_label text,
-  shift text not null check (shift in ('A', 'B', 'N')),
-  phone_number text not null,
+  shift text not null,
+  shift_other text,
+  shift_label text,
 
   -- Versioning
   questionnaire_version text not null,
   scoring_version text not null,
 
-  -- Section B & Scoring Results
+  -- Bahagian B & C Scoring Results
   answers jsonb not null,
   scores jsonb not null,
   profile_codes jsonb not null,
@@ -37,12 +42,10 @@ create table if not exists public.roadsense_v2_assessments (
   created_at timestamptz not null default now()
 );
 
--- Indexes for Admin Dashboard filtering and reporting
-create index if not exists idx_rs2_submitted_at on public.roadsense_v2_assessments (submitted_at desc);
-create index if not exists idx_rs2_department on public.roadsense_v2_assessments (department);
-create index if not exists idx_rs2_shift on public.roadsense_v2_assessments (shift);
-create index if not exists idx_rs2_employee_id on public.roadsense_v2_assessments (employee_id);
+create index if not exists idx_rs4_submitted_at on public.roadsense_v4_assessments (submitted_at desc);
+create index if not exists idx_rs4_department on public.roadsense_v4_assessments (department);
+create index if not exists idx_rs4_position on public.roadsense_v4_assessments (position);
+create index if not exists idx_rs4_shift on public.roadsense_v4_assessments (shift);
+create index if not exists idx_rs4_employee_id on public.roadsense_v4_assessments (employee_id);
 
--- Security: Enable Row Level Security and block all direct anon access.
--- All reads/writes go through Netlify Functions using SUPABASE_SERVICE_ROLE_KEY.
-alter table public.roadsense_v2_assessments enable row level security;
+alter table public.roadsense_v4_assessments enable row level security;

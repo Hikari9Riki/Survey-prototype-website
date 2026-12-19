@@ -1,13 +1,14 @@
 /* ==========================================================================
-   RoadSense V3 — RoadQuest Landing Page Controller
-   Hydrates custom SVG icons, animated Malaysian road landscape, 3-step
-   illustrations, and the provisional 5-band behaviour explorer.
+   RoadSense V4 — Landing Page Controller
+   Hydrates intro, custom SVG illustrations, 4 Driver Profiles Explorer,
+   and live BM/EN updates.
    ========================================================================== */
 
 (function () {
   'use strict';
 
   const Config = window.RoadSenseConfig;
+  const I18n = window.RoadSenseI18n;
 
   document.querySelectorAll('[data-rq-icon]').forEach(function (el) {
     const name = el.getAttribute('data-rq-icon');
@@ -25,24 +26,74 @@
     if (el) el.innerHTML = getHowItWorksIllustration(i);
   }
 
-  const disclaimerEl = document.getElementById('landing-disclaimer');
-  if (disclaimerEl && Config) {
-    disclaimerEl.textContent = Config.assessmentDisclaimer;
-  }
-
   const tabsWrap = document.getElementById('personality-tabs');
   const detailWrap = document.getElementById('personality-detail');
-  if (!tabsWrap || !detailWrap || !Config) return;
+  const legendProfiles = Config.getLegendProfiles();
+  let activeId = legendProfiles[0] ? legendProfiles[0].id : 'risk-taker';
 
-  let activeId = Config.classifications[0].id;
+  function getLang() {
+    return I18n ? I18n.getLang() : 'ms';
+  }
 
-  function formatRange(band) {
-    return band.minScore === 0 ? 'Below 60 / 150' : band.minScore + '–' + band.maxScore + ' / 150';
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatRange(band, lang) {
+    if (band.minScore === 0) {
+      return lang === 'ms' ? '0–' + band.maxScore + ' / 150' : '0–' + band.maxScore + ' / 150';
+    }
+    return band.minScore + '–' + band.maxScore + ' / 150';
+  }
+
+  function renderIntro() {
+    const lang = getLang();
+    const introPack = (Config.intro && Config.intro[lang]) || Config.intro.ms;
+    const headingEl = document.getElementById('landing-intro-heading');
+    const bodyEl = document.getElementById('landing-intro-paragraphs');
+    if (headingEl) headingEl.textContent = introPack.heading;
+    if (bodyEl) {
+      bodyEl.innerHTML = introPack.paragraphs.map(function (p) {
+        return '<p>' + escapeHtml(p) + '</p>';
+      }).join('');
+    }
+
+    const disclaimerEl = document.getElementById('landing-disclaimer');
+    if (disclaimerEl) {
+      disclaimerEl.textContent = lang === 'ms' ? Config.assessmentDisclaimerMs : Config.assessmentDisclaimer;
+    }
+
+    const protoList = document.getElementById('landing-proto-list');
+    if (protoList) {
+      const items = lang === 'ms'
+        ? [
+            '<strong>4 Profil Pemandu Rasmi:</strong> Mengklasifikasikan keputusan kepada Risk-Taker, Defensive, Distracted/Reactive atau Rule-Compliant Driver berserta legenda penuh.',
+            '<strong>Eksport Excel 4 Helaian &amp; Kod QR:</strong> Admin boleh menyemak statistik jabatan, jawatan dan syif, mencetak laporan, serta memuat turun kod QR.',
+            '<strong>Mod Pratonton Tempatan:</strong> Data disimpan di pelayar secara tempatan sehingga Netlify Functions + Supabase PostgreSQL dikonfigurasi.'
+          ]
+        : [
+            '<strong>4 Official Driver Profiles:</strong> Classifies results into Risk-Taker, Defensive, Distracted/Reactive, or Rule-Compliant Driver with full legend reference.',
+            '<strong>4-Sheet Excel Exports &amp; QR Access:</strong> Authorized admins can review department, position, and shift analytics, print reports, and download QR posters.',
+            '<strong>Local Preview Mode:</strong> Stores responses locally in the browser until Netlify Functions + Supabase PostgreSQL are configured.'
+          ];
+      protoList.innerHTML = items.map(function (html) {
+        return '<li>' +
+          '<span style="color:var(--primary);margin-top:2px;">' + getRQIcon('checkCircle', 'icon icon-sm') + '</span>' +
+          '<span>' + html + '</span>' +
+        '</li>';
+      }).join('');
+    }
   }
 
   function renderTabs() {
+    if (!tabsWrap) return;
+    const lang = getLang();
     tabsWrap.innerHTML = '';
-    Config.classifications.forEach(function (band) {
+    legendProfiles.forEach(function (band) {
       const isActive = band.id === activeId;
       const iconKey = (typeof RQ_CLASS_ICONS !== 'undefined' && RQ_CLASS_ICONS[band.id]) || 'defensive';
 
@@ -58,8 +109,8 @@
           getRQIcon(iconKey, 'icon icon-md') +
         '</span>' +
         '<div>' +
-          '<div class="personality-pill-nick">' + band.shortLabel + '</div>' +
-          '<div class="personality-pill-cat tabular">' + formatRange(band) + '</div>' +
+          '<div class="personality-pill-nick">' + band.legendOrder + '. ' + escapeHtml(band.shortLabel) + '</div>' +
+          '<div class="personality-pill-cat tabular">' + escapeHtml(band.subtitle) + ' · ' + formatRange(band, lang) + '</div>' +
         '</div>';
 
       btn.addEventListener('click', function () {
@@ -73,8 +124,14 @@
   }
 
   function renderDetail() {
-    const band = Config.classifications.find(function (b) { return b.id === activeId; }) || Config.classifications[0];
+    if (!detailWrap) return;
+    const lang = getLang();
+    const band = legendProfiles.find(function (b) { return b.id === activeId; }) || legendProfiles[0];
     const iconKey = (typeof RQ_CLASS_ICONS !== 'undefined' && RQ_CLASS_ICONS[band.id]) || 'defensive';
+    const bullets = lang === 'ms' ? (band.bulletsMs || []) : (band.bulletsEn || band.bulletsMs || []);
+    const focusVal = lang === 'ms' ? (band.focusMs || band.focus) : band.focus;
+    const tempoVal = lang === 'ms' ? (band.tempoMs || band.tempo) : band.tempo;
+    const intVal = lang === 'ms' ? (band.interventionMs || band.intervention) : band.intervention;
 
     detailWrap.innerHTML =
       '<div class="personality-showcase-art">' +
@@ -84,40 +141,46 @@
         '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
           '<span class="badge" style="background:' + band.color + '1A;color:' + band.color + ';">' +
             getRQIcon(iconKey, 'icon icon-sm') +
-            ' Provisional Band · ' + formatRange(band) +
+            ' #' + band.legendOrder + ' · ' + escapeHtml(band.subtitle) + ' · ' + formatRange(band, lang) +
           '</span>' +
         '</div>' +
-        '<h3 style="font-size:26px;color:var(--primary);margin-top:10px;">' + band.label + '</h3>' +
-        '<p style="margin-top:10px;font-size:15.5px;color:var(--text);line-height:1.65;">' +
-          band.description +
-        '</p>' +
+        '<h3 style="font-size:26px;color:var(--primary);margin-top:10px;">' + band.legendOrder + '. ' + escapeHtml(band.label) + '</h3>' +
+        '<ul class="legend-bullets" style="margin-top:12px;">' +
+          bullets.map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join('') +
+        '</ul>' +
 
         '<div class="trait-row">' +
           '<div class="trait-chip">' +
-            '<div class="trait-chip-label">Primary Focus</div>' +
-            '<div class="trait-chip-val">' + band.focus + '</div>' +
+            '<div class="trait-chip-label">' + (lang === 'ms' ? 'Fokus Utama' : 'Primary Focus') + '</div>' +
+            '<div class="trait-chip-val">' + escapeHtml(focusVal) + '</div>' +
           '</div>' +
           '<div class="trait-chip">' +
-            '<div class="trait-chip-label">Decision Tempo</div>' +
-            '<div class="trait-chip-val">' + band.tempo + '</div>' +
+            '<div class="trait-chip-label">' + (lang === 'ms' ? 'Corak Keputusan' : 'Decision Tempo') + '</div>' +
+            '<div class="trait-chip-val">' + escapeHtml(tempoVal) + '</div>' +
           '</div>' +
           '<div class="trait-chip">' +
-            '<div class="trait-chip-label">Intervention Guide</div>' +
-            '<div class="trait-chip-val">' + band.intervention + '</div>' +
+            '<div class="trait-chip-label">' + (lang === 'ms' ? 'Bimbingan Disyorkan' : 'Coaching Guide') + '</div>' +
+            '<div class="trait-chip-val">' + escapeHtml(intVal) + '</div>' +
           '</div>' +
         '</div>' +
 
         '<div style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">' +
           '<span style="font-size:13px;color:var(--text-muted);">' +
-            'Provisional thresholds pending pilot data validation and client confirmation.' +
+            (lang === 'ms' ? 'Julat markah sementara (skala 150) disahkan melalui data rintis.' : 'Provisional 150-point score thresholds subject to pilot validation.') +
           '</span>' +
           '<a href="survey.html" class="btn btn-primary btn-sm">' +
-            'Start Assessment ' + getRQIcon('arrowRight', 'icon icon-sm') +
+            (lang === 'ms' ? 'Mula Survey ' : 'Start Survey ') + getRQIcon('arrowRight', 'icon icon-sm') +
           '</a>' +
         '</div>' +
       '</div>';
   }
 
-  renderTabs();
-  renderDetail();
+  function renderAll() {
+    renderIntro();
+    renderTabs();
+    renderDetail();
+  }
+
+  window.addEventListener('roadsense:langchange', renderAll);
+  renderAll();
 })();

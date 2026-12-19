@@ -1,16 +1,14 @@
 /* ============================================================================
- * RoadSense V2 — Scoring Engine Module
+ * RoadSense V4 — Scoring & Validation Engine Module
  *
- * Implements the exact Excel workbook scoring algorithm:
- * - Per-question answer -> profile code (D=5, S=4, T=3, R=2, H=1) lookup
- * - Strict validation (all 30 questions, no duplicates, valid A/B/C/D keys)
+ * Implements:
+ * - Exact 30-question answer -> profile code (D=5, S=4, T=3, R=2, H=1) lookup
  * - Total score (sum of 30 selected scores), Max score = 150
- * - Unrounded score classification against centralized thresholds
- * - Independent 10-group Behaviour Trigger Analysis matching Dashboard!A10:D19
+ * - 4 Driver Behaviour Profile classification (126 / 105 / 84 thresholds)
+ * - Independent 10-group Behaviour Trigger Analysis
+ * - Bahagian A validation: Nama, No. ID, Jawatan (+ Others), Syif (+ Others),
+ *   Shop / Jabatan (+ Others); Phone Number removed
  * - Spreadsheet formula injection sanitization utility
- *
- * Compatible with Browser (window.RoadSenseScoring), Node.js (CommonJS),
- * and Netlify Functions.
  * ============================================================================ */
 
 (function (root, factory) {
@@ -25,17 +23,6 @@
 
   const VALID_ANSWERS = new Set(['A', 'B', 'C', 'D']);
 
-  /**
-   * Normalize response input into a Map<number, string> while rejecting:
-   * - missing answers
-   * - duplicate question IDs
-   * - invalid question IDs
-   * - invalid answer keys (not A/B/C/D)
-   *
-   * Accepts either:
-   * 1. Array of { questionId: number, answer: 'A'|'B'|'C'|'D' }
-   * 2. Plain object { "1": "A", "2": "B", ... }
-   */
   function normalizeAndValidateResponses(responses, scoringKey) {
     if (!scoringKey || !scoringKey.questions) {
       throw new Error('Scoring key is missing or invalid.');
@@ -89,7 +76,6 @@
       throw new Error('Responses must be an array or an object map.');
     }
 
-    // Check completeness
     const missing = [];
     for (let i = 0; i < expectedIds.length; i++) {
       if (!answerMap.has(expectedIds[i])) {
@@ -103,9 +89,6 @@
     return { answerMap: answerMap, expectedIds: expectedIds };
   }
 
-  /**
-   * Classify an exact unrounded total score using the centralized config thresholds.
-   */
   function classifyScore(totalScore, configOverride) {
     const cfg = configOverride || Config;
     if (typeof totalScore !== 'number' || Number.isNaN(totalScore)) {
@@ -118,15 +101,28 @@
       if (totalScore >= b.minScore && totalScore <= b.maxScore) {
         return {
           id: b.id,
+          legendOrder: b.legendOrder,
           label: b.label,
           shortLabel: b.shortLabel,
+          subtitle: b.subtitle,
           minScore: b.minScore,
           maxScore: b.maxScore,
           color: b.color,
           badgeClass: b.badgeClass,
+          focus: b.focus,
+          focusMs: b.focusMs,
+          tempo: b.tempo,
+          tempoMs: b.tempoMs,
+          priority: b.priority,
+          priorityMs: b.priorityMs,
+          bulletsMs: (b.bulletsMs || []).slice(),
+          bulletsEn: (b.bulletsEn || []).slice(),
           description: b.description,
+          descriptionMs: b.descriptionMs,
           intervention: b.intervention,
-          guidance: b.guidance.slice(),
+          interventionMs: b.interventionMs,
+          guidance: (b.guidance || []).slice(),
+          guidanceMs: (b.guidanceMs || []).slice(),
           isProvisional: true,
           classificationMode: cfg.classificationMode
         };
@@ -136,9 +132,6 @@
     throw new Error('Score ' + totalScore + ' does not fall within any configured classification band.');
   }
 
-  /**
-   * Calculate independent 10-group Behaviour Trigger Analysis matching Dashboard!A10:D19.
-   */
   function calculateTriggerAnalysis(questionScoreMap, configOverride) {
     const cfg = configOverride || Config;
     return cfg.triggerGroups.map(function (group) {
@@ -155,6 +148,7 @@
       return {
         id: group.id,
         name: group.name,
+        nameMs: group.nameMs || group.name,
         questionIds: group.questionIds.slice(),
         score: score,
         maxScore: group.maxScore,
@@ -164,10 +158,6 @@
     });
   }
 
-  /**
-   * Main scoring calculation function.
-   * Returns complete assessment result matching Section 8 & Section 19 requirements.
-   */
   function calculateAssessment(responses, scoringKey, configOverride) {
     const cfg = configOverride || Config;
     const validated = normalizeAndValidateResponses(responses, scoringKey);
@@ -219,10 +209,7 @@
     const rawPercentage = (totalScore / maxScore) * 100;
     const displayPercentage = Math.round(rawPercentage * 10) / 10;
 
-    // Classification strictly uses exact unrounded totalScore
     const classification = classifyScore(totalScore, cfg);
-
-    // Trigger analysis is computed independently of totalScore
     const triggerAnalysis = calculateTriggerAnalysis(questionScoreMap, cfg);
 
     return {
@@ -243,10 +230,6 @@
     };
   }
 
-  /**
-   * Protect against spreadsheet formula injection (CSV/Excel export).
-   * Prefixes strings starting with =, +, -, @, tab, or CR with a single quote.
-   */
   function sanitizeSpreadsheetCell(value) {
     if (value === null || value === undefined) return '';
     const str = String(value);
@@ -257,7 +240,12 @@
   }
 
   /**
-   * Validate Section A respondent details (strings preserved for Staff ID & Phone).
+   * Validate Bahagian A respondent details:
+   * - Nama (fullName)
+   * - No. ID (employeeId, string preserving leading zeros)
+   * - Jawatan (position + positionOther when OTHERS)
+   * - Syif (shift + shiftOther when OTHERS)
+   * - Shop / Jabatan (department + departmentOther when OTHERS)
    */
   function validateRespondentDetails(details, configOverride) {
     const cfg = configOverride || Config;
@@ -265,33 +253,54 @@
 
     const fullName = String((details && details.fullName) || '').trim();
     const employeeId = String((details && details.employeeId) || '').trim();
-    const department = String((details && details.department) || '').trim();
+    const position = String((details && details.position) || '').trim();
+    const positionOther = String((details && details.positionOther) || '').trim();
     const shift = String((details && details.shift) || '').trim().toUpperCase();
-    const phoneNumber = String((details && details.phoneNumber) || '').trim();
+    const shiftOther = String((details && details.shiftOther) || '').trim();
+    const department = String((details && details.department) || '').trim();
+    const departmentOther = String((details && details.departmentOther) || '').trim();
 
     if (fullName.length < 2 || fullName.length > 120) {
-      errors.fullName = 'Please enter your full name (2–120 characters).';
+      errors.fullName = 'Sila masukkan Nama penuh (2–120 aksara) / Please enter your full name (2–120 chars).';
     }
 
     if (employeeId.length < 1 || employeeId.length > 40 || !/^[A-Za-z0-9\-_/]+$/.test(employeeId)) {
-      errors.employeeId = 'Please enter a valid Employee ID (letters, numbers, -, _, /).';
+      errors.employeeId = 'Sila masukkan No. ID yang sah / Please enter a valid Employee ID.';
     }
 
-    const allowedDepts = cfg.getAvailableDepartments().map(function (d) { return d.id; });
-    if (!department || (allowedDepts.length > 0 && allowedDepts.indexOf(department) === -1)) {
-      errors.department = 'Please select your Shop / Department.';
+    const posList = Array.isArray(cfg.positions) ? cfg.positions : [];
+    const posObj = posList.find(function (p) { return p.id === position; });
+    if (!position || !posObj) {
+      errors.position = 'Sila pilih Jawatan anda / Please select your Position.';
+    } else if (posObj.isOther && (positionOther.length < 2 || positionOther.length > 80)) {
+      errors.positionOther = 'Sila nyatakan Jawatan anda (2–80 aksara) / Please specify your Position.';
     }
 
-    const allowedShifts = cfg.shifts.map(function (s) { return s.code; });
-    if (allowedShifts.indexOf(shift) === -1) {
-      errors.shift = 'Please select Shift A, B, or N.';
+    const shiftList = Array.isArray(cfg.shifts) ? cfg.shifts : [];
+    const shiftObj = shiftList.find(function (s) { return s.code === shift; });
+    if (!shift || !shiftObj) {
+      errors.shift = 'Sila pilih Syif anda / Please select your Shift.';
+    } else if (shiftObj.isOther && (shiftOther.length < 1 || shiftOther.length > 60)) {
+      errors.shiftOther = 'Sila nyatakan Syif anda (1–60 aksara) / Please specify your Shift.';
     }
 
-    // Preserve leading zeros as string; require 8-15 digits allowing spaces, dashes, optional leading +
-    const digitsOnly = phoneNumber.replace(/[\s\-()]/g, '');
-    if (!/^\+?\d{8,15}$/.test(digitsOnly)) {
-      errors.phoneNumber = 'Please enter a valid phone number (8–15 digits, e.g. 012-3456789).';
+    const deptList = cfg.getAvailableDepartments();
+    const deptObj = deptList.find(function (d) { return d.id === department; });
+    if (!department || (deptList.length > 0 && !deptObj)) {
+      errors.department = 'Sila pilih Shop / Jabatan anda / Please select your Shop / Department.';
+    } else if (deptObj && deptObj.isOther && (departmentOther.length < 2 || departmentOther.length > 80)) {
+      errors.departmentOther = 'Sila nyatakan Shop / Jabatan anda (2–80 aksara) / Please specify your Shop / Department.';
     }
+
+    const positionLabel = posObj
+      ? (posObj.isOther ? 'Others: ' + positionOther : posObj.label)
+      : position;
+    const shiftLabel = shiftObj
+      ? (shiftObj.isOther ? 'Others: ' + shiftOther : shiftObj.label)
+      : shift;
+    const departmentLabel = deptObj
+      ? (deptObj.isOther ? 'Others: ' + departmentOther : deptObj.label)
+      : department;
 
     return {
       valid: Object.keys(errors).length === 0,
@@ -299,9 +308,15 @@
       sanitized: {
         fullName: fullName,
         employeeId: employeeId,
-        department: department,
+        position: position,
+        positionOther: posObj && posObj.isOther ? positionOther : '',
+        positionLabel: positionLabel,
         shift: shift,
-        phoneNumber: phoneNumber
+        shiftOther: shiftObj && shiftObj.isOther ? shiftOther : '',
+        shiftLabel: shiftLabel,
+        department: department,
+        departmentOther: deptObj && deptObj.isOther ? departmentOther : '',
+        departmentLabel: departmentLabel
       }
     };
   }

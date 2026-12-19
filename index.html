@@ -1,27 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RoadSense V3 — Road Safety Program Behaviour Assessment</title>
+  <title>Driver Behaviour &amp; Risk Profiling — RoadSense V4</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/roadquest.css" />
 </head>
 <body>
-  <!-- Sticky Top Navigation (RoadQuest Style) -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="index.html" class="brand" aria-label="RoadSense V3 Home">
+      <a href="index.html" class="brand" aria-label="Driver Behaviour &amp; Risk Profiling Home">
         <span class="brand-mark" data-rq-icon="brand"></span>
-        <span>RoadSense</span>
-        <span class="brand-tag">Road Safety Program</span>
+        <img class="brand-logo-main hidden" data-logo-slot="main" alt="" />
+        <span class="brand-sub-logos hidden" data-logo-slot="sub-wrap"></span>
+        <span data-i18n="brandName">Driver Behaviour &amp; Risk Profiling</span>
+        <span class="brand-tag" data-i18n="brandTag">Program Keselamatan Jalan Raya</span>
       </a>
       <nav class="topbar-links" aria-label="Primary navigation">
-        <a href="admin-login.html" class="btn btn-ghost btn-sm">Admin Login</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="ms" aria-pressed="true">BM</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="admin-login.html" class="btn btn-ghost btn-sm" data-i18n="navAdminLogin">Log Masuk Admin</a>
         <a href="survey.html" class="btn btn-primary btn-sm">
-          Start Assessment
+          <span data-i18n="navStartSurvey">Mula Survey</span>
           <span data-rq-icon="arrowRight" data-rq-cls="icon icon-sm"></span>
         </a>
       </nav>
@@ -35,146 +40,124 @@
         <div>
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
-            Internal Staff · Road Safety Program
+            <span data-i18n="heroEyebrow">Kakitangan Dalaman · Program Keselamatan Jalan Raya</span>
           </div>
           <h1 class="hero-title">
-            Safer journeys begin with <span class="highlight">self-awareness</span>
+            <span data-i18n="heroTitleStart">Driver Behaviour &amp;</span>
+            <span class="highlight" data-i18n="heroTitleHighlight">Risk Profiling</span>
           </h1>
-          <p class="hero-subtitle">
-            30 workplace driving and operating scenarios. 10 behaviour triggers. One calm, mobile-friendly journey to reflect on your safety habits.
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            30 senario situasi pemanduan dan pengendalian. Kenali profil tingkah laku anda serta tahap kesedaran risiko di jalan raya.
           </p>
           <div class="hero-actions">
             <a href="survey.html" class="btn btn-primary btn-lg">
-              Start Assessment
+              <span data-i18n="navStartSurvey">Mula Survey</span>
               <span data-rq-icon="arrowRight" data-rq-cls="icon"></span>
             </a>
             <a href="admin-login.html" class="btn btn-outline btn-lg">
               <span data-rq-icon="lock" data-rq-cls="icon icon-sm"></span>
-              Admin Login
+              <span data-i18n="navAdminLogin">Log Masuk Admin</span>
             </a>
           </div>
           <div class="hero-stats" aria-label="Assessment summary">
             <div>
               <div class="hero-stat-num tabular">30</div>
-              <div class="hero-stat-label">Workplace checkpoints</div>
+              <div class="hero-stat-label" data-i18n="heroStat1">Soalan senario</div>
             </div>
             <div>
-              <div class="hero-stat-num tabular">10</div>
-              <div class="hero-stat-label">Behaviour triggers</div>
+              <div class="hero-stat-num tabular">4</div>
+              <div class="hero-stat-label" data-i18n="heroStat2">Profil pemandu</div>
             </div>
             <div>
               <div class="hero-stat-num tabular">~5 min</div>
-              <div class="hero-stat-label">To complete</div>
+              <div class="hero-stat-label" data-i18n="heroStat3">Anggaran masa</div>
             </div>
           </div>
         </div>
 
-        <!-- Animated Miniature Malaysian Road Landscape (Preserved from RoadQuest) -->
         <div class="hero-scene-card">
           <div class="hero-scene-svg-wrap" id="hero-road-scene"></div>
           <div class="hero-scene-caption">
             <span style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--primary);">
               <span data-rq-icon="compass" data-rq-cls="icon icon-sm"></span>
-              Driver &amp; Operator Behaviour Assessment
+              <span data-i18n="heroCaptionLeft">Driver Behaviour &amp; Risk Profiling</span>
             </span>
-            <span>150-Point Scale · QR Ready</span>
+            <span data-i18n="heroCaptionRight">Skala 150 Mata · Imbasan QR</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Brief Assessment Introduction -->
+    <!-- Verbatim Client Introduction Section -->
     <section class="section section-alt">
-      <div class="container intro-banner">
-        <div>
+      <div class="container">
+        <div class="survey-intro-card" style="margin-bottom:0;">
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
-            About the Assessment
+            <span data-i18n="aboutEyebrow">Pengenalan Survey</span>
           </div>
-          <h2 class="section-title">Designed for honest staff reflection and practical safety coaching</h2>
-          <p class="section-lead">
-            RoadSense V3 turns the department's 30-scenario Driver &amp; Operator Behaviour Assessment into a clear, mobile-friendly journey. No email verification or account sign-up is needed—simply scan the QR code, complete Sections A and B, and view your immediate result on screen.
-          </p>
-        </div>
-        <div class="intro-points">
-          <div class="intro-point">
-            <span data-rq-icon="checkCircle" data-rq-cls="icon icon-md" style="color:var(--primary);"></span>
-            <strong>No Judgement Mid-Trip</strong>
-            <span>Scores and profile codes stay hidden during the assessment so answers remain genuine.</span>
-          </div>
-          <div class="intro-point">
-            <span data-rq-icon="car" data-rq-cls="icon icon-md" style="color:var(--primary);"></span>
-            <strong>Workplace Scenarios</strong>
-            <span>Covers vehicles, elecport, loading bays, reversing, pedestrians, and operational pressure.</span>
-          </div>
-          <div class="intro-point">
-            <span data-rq-icon="chart" data-rq-cls="icon icon-md" style="color:var(--primary);"></span>
-            <strong>10-Trigger Breakdown</strong>
-            <span>Highlights focus areas across time pressure, blind spots, familiarity, load handling, and more.</span>
-          </div>
-          <div class="intro-point">
-            <span data-rq-icon="clock" data-rq-cls="icon icon-md" style="color:var(--primary);"></span>
-            <strong>Instant On-Screen Result</strong>
-            <span>Automatic 150-point scoring and constructive coaching tips right after submission.</span>
-          </div>
+          <h2 class="survey-intro-heading" id="landing-intro-heading">
+            KENALI KARAKTER ANDA SEBAGAI PEMANDU / PENUNGGANG MOTOSIKAL
+          </h2>
+          <div class="survey-intro-body" id="landing-intro-paragraphs"></div>
         </div>
       </div>
     </section>
 
-    <!-- Three-Step Illustrated How It Works (Sections A, B, C) -->
+    <!-- Three-Step Workflow (Bahagian A, B, C) -->
     <section class="section" id="how-it-works">
       <div class="container">
         <div class="section-head center">
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
-            Assessment Workflow
+            <span data-i18n="stepsEyebrow">Aliran Survey (Bahagian A, B &amp; C)</span>
           </div>
-          <h2 class="section-title">Three simple sections from start to finish</h2>
-          <p class="section-lead">
-            Navigate smoothly through all 30 checkpoints and review or adjust any answer before submitting.
+          <h2 class="section-title" data-i18n="stepsTitle">Tiga bahagian ringkas dari mula hingga keputusan</h2>
+          <p class="section-lead" data-i18n="stepsLead">
+            Isi maklumat pekerja pada Bahagian A, jawab 30 soalan di Bahagian B, dan lihat profil anda di Bahagian C.
           </p>
         </div>
 
         <div class="steps-grid">
           <article class="step-card">
             <div class="step-illus" id="step-illus-1"></div>
-            <span class="step-num-pill">Section A · Details</span>
-            <h3>Enter respondent information</h3>
-            <p>Fill in your Full Name, Employee ID, Shop / Department, Shift (A, B, or N), and Phone Number to begin.</p>
+            <span class="step-num-pill" data-i18n="stepATitle">Bahagian A · Maklumat Pekerja</span>
+            <h3 data-i18n="stepAHeading">Lengkapkan maklumat diri &amp; jabatan</h3>
+            <p data-i18n="stepADesc">Masukkan Nama, No. ID, Jawatan, Syif (Syif A/B/N, G1–G3, Others), dan Shop / Jabatan sebelum memulakan soalan.</p>
           </article>
 
           <article class="step-card">
             <div class="step-illus" id="step-illus-2"></div>
-            <span class="step-num-pill">Section B · 30 Checkpoints</span>
-            <h3>Complete 30 workplace scenarios</h3>
-            <p>Respond to 30 driving and operating situations—one checkpoint at a time—as your vehicle moves along the route.</p>
+            <span class="step-num-pill" data-i18n="stepBTitle">Bahagian B · Jawab Survey</span>
+            <h3 data-i18n="stepBHeading">Jawab 30 soalan situasi sebenar</h3>
+            <p data-i18n="stepBDesc">Tiada jawapan betul atau salah—pilih tindakan yang paling menggambarkan amalan anda ketika memandu atau menunggang.</p>
           </article>
 
           <article class="step-card">
             <div class="step-illus" id="step-illus-3"></div>
-            <span class="step-num-pill">Section C · Results</span>
-            <h3>View your behaviour profile</h3>
-            <p>See your overall score out of 150, animated response mix donut, 10-trigger breakdown, and coaching guidance immediately.</p>
+            <span class="step-num-pill" data-i18n="stepCTitle">Bahagian C · Keputusan Survey</span>
+            <h3 data-i18n="stepCHeading">Lihat profil pemandu &amp; legenda</h3>
+            <p data-i18n="stepCDesc">Keputusan terus memaparkan profil anda daripada 4 kategori (Risk-Taker, Defensive, Distracted/Reactive, Rule-Compliant).</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Provisional Five Behaviour Classifications Explorer -->
+    <!-- 4 Driver Profiles Explorer (Legend 1..4) -->
     <section class="section section-alt" id="personalities">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
-            Provisional Classification Bands (Excel Workbook)
+            <span data-i18n="profilesEyebrow">4 Kategori Profil Pemandu (Legenda Rasmi)</span>
           </div>
-          <h2 class="section-title">Five provisional behaviour profiles</h2>
-          <p class="section-lead">
-            Select a band below to preview its provisional score range and constructive safety intervention recommendation from the supplied Excel assessment workbook.
+          <h2 class="section-title" data-i18n="profilesTitle">Kenali 4 profil tingkah laku pemandu</h2>
+          <p class="section-lead" data-i18n="profilesLead">
+            Pilih mana-mana profil di bawah untuk melihat ciri-ciri tingkah laku dan rujukan legenda keputusan.
           </p>
         </div>
 
-        <div class="personality-grid" id="personality-tabs" role="tablist" aria-label="Five provisional behaviour classifications"></div>
+        <div class="personality-grid" id="personality-tabs" role="tablist" aria-label="4 Driver Behaviour Profiles"></div>
         <div class="personality-showcase" id="personality-detail" role="tabpanel" aria-live="polite"></div>
       </div>
     </section>
@@ -186,32 +169,19 @@
           <div class="card">
             <div class="badge badge-amber" style="margin-bottom:14px;">
               <span data-rq-icon="info" data-rq-cls="icon icon-sm"></span>
-              Coaching &amp; Intervention Notice
+              <span data-i18n="noticeBadge">Makluman Kesedaran &amp; Bimbingan</span>
             </div>
-            <h2 style="font-size:24px;color:var(--primary);">About this assessment</h2>
+            <h2 style="font-size:24px;color:var(--primary);" data-i18n="noticeHeading">Mengenai penilaian ini</h2>
             <p id="landing-disclaimer" style="margin-top:8px;color:var(--text-muted);font-size:15px;line-height:1.65;"></p>
-            <ul class="proto-list">
-              <li>
-                <span data-rq-icon="checkCircle" data-rq-cls="icon icon-sm" style="color:var(--primary);margin-top:2px;"></span>
-                <span><strong>Provisional thresholds:</strong> Score bands follow the supplied Excel workbook and should be validated with pilot data before formal rollout.</span>
-              </li>
-              <li>
-                <span data-rq-icon="checkCircle" data-rq-cls="icon icon-sm" style="color:var(--primary);margin-top:2px;"></span>
-                <span><strong>4-sheet Excel exports &amp; QR access:</strong> Authorized admins can review department/shift statistics, export 4-sheet Excel workbooks, print reports, and download QR posters.</span>
-              </li>
-              <li>
-                <span data-rq-icon="checkCircle" data-rq-cls="icon icon-sm" style="color:var(--primary);margin-top:2px;"></span>
-                <span><strong>Local preview mode:</strong> Stores responses in browser storage locally until Netlify Functions + Supabase PostgreSQL are provisioned.</span>
-              </li>
-            </ul>
+            <ul class="proto-list" id="landing-proto-list"></ul>
           </div>
 
           <div class="card-mint" style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <div class="eyebrow" style="background:var(--surface);">Administrator Portal</div>
-              <h3 style="font-size:20px;color:var(--primary);margin-top:14px;">Access analytics &amp; exports</h3>
-              <p style="font-size:14px;color:var(--text-muted);margin-top:8px;">
-                Review staff submissions, behaviour trigger averages, department &amp; shift summaries, QR code links, and 4-sheet Excel downloads.
+              <div class="eyebrow" style="background:var(--surface);" data-i18n="adminPortalEyebrow">Portal Pentadbir</div>
+              <h3 style="font-size:20px;color:var(--primary);margin-top:14px;" data-i18n="adminPortalHeading">Akses analitik, QR &amp; eksport Excel</h3>
+              <p style="font-size:14px;color:var(--text-muted);margin-top:8px;" data-i18n="adminPortalDesc">
+                Semak penyertaan kakitangan mengikut jabatan, jawatan, syif, statistik 4 profil, kod QR, dan muat turun Excel 4 helaian.
               </p>
               <div class="cred-box">
                 <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Local Demo Login (Preview Only)</div>
@@ -220,7 +190,7 @@
               </div>
             </div>
             <a href="admin-login.html" class="btn btn-primary btn-block">
-              Open Admin Portal
+              <span data-i18n="adminPortalBtn">Buka Portal Admin</span>
               <span data-rq-icon="arrowRight" data-rq-cls="icon icon-sm"></span>
             </a>
           </div>
@@ -232,11 +202,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--primary);">
-        <span data-rq-icon="brand" data-rq-cls="icon icon-sm"></span>
-        <span>RoadSense V3 — Internal Road Safety Program</span>
+        <span data-footer-logo><span data-rq-icon="brand" data-rq-cls="icon icon-sm"></span></span>
+        <span>RoadSense V4 · Driver Behaviour &amp; Risk Profiling</span>
       </div>
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-        <a href="admin-login.html" style="font-size:13px;color:var(--text-muted);">Admin Login</a>
+        <a href="admin-login.html" style="font-size:13px;color:var(--text-muted);" data-i18n="navAdminLogin">Log Masuk Admin</a>
         <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer" class="netlify-badge">
           <span class="netlify-dot" aria-hidden="true"></span>
           Powered by Netlify
@@ -246,6 +216,8 @@
   </footer>
 
   <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/logos.js"></script>
   <script src="js/illustrations.js"></script>
   <script src="js/landing.js"></script>
 </body>

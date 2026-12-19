@@ -1,43 +1,39 @@
 /* ==========================================================================
-   RoadSense V3 — RoadQuest Admin Dashboard Controller
+   RoadSense V4 — Admin Dashboard Controller
    Protected by RoadSenseAuth.requireAuth().
-   - Summary KPIs, Provisional 5-Band Classification Distribution, Shift
-     Mini-Donut Summary, 10-Group Trigger Analysis, Department Summary
-   - Searchable/Filterable Respondent Table + RoadQuest Side Drawer showing
-     all 30 responses, scores, profile codes, and triggers
-   - 4-Sheet Excel Export (SheetJS + formula-injection protection)
-   - Privacy-Safe Printable Report (PII opt-in only)
-   - QR Code Access (survey.html only) with Download PNG & Print Poster
+   - KPIs, 4-Profile Distribution, 4-Profile Legend Reference, 7-Shift Donut,
+     10-Trigger Analysis, Shop/Jabatan Summary & Jawatan Summary
+   - Individual Results Table (Nama, No. ID, Jawatan, Shop/Jabatan, Syif, Skor)
+   - QR Code Access + Poster (includes uploaded logo1/logo2/logo3 if present)
+   - 4-Sheet Excel Export & Privacy-Safe Printable Report
    ========================================================================== */
 
 (function () {
   'use strict';
 
   const Config = window.RoadSenseConfig;
+  const I18n = window.RoadSenseI18n;
   const Auth = window.RoadSenseAuth;
   const DB = window.RoadSenseDB;
   const Export = window.RoadSenseExport;
   const Questionnaire = window.RoadSenseQuestionnaire;
+  const Logos = window.RoadSenseLogos;
 
-  // Protected route check
   const session = Auth.requireAuth();
   if (!session) return;
 
-  // Hydrate RoadQuest icons
   document.querySelectorAll('[data-rq-icon]').forEach(function (el) {
     const name = el.getAttribute('data-rq-icon');
     const cls = el.getAttribute('data-rq-cls') || 'icon';
     el.innerHTML = getRQIcon(name, cls);
   });
 
-  // Identity & Logout
   document.getElementById('admin-identity').textContent =
     session.username + (session.authMode === 'local-demo-only' ? ' (Demo)' : '');
   document.getElementById('logout-btn').addEventListener('click', function () {
     Auth.logout();
   });
 
-  // Collapsible Sidebar (Desktop & Mobile)
   const shell = document.getElementById('dashboard-shell');
   const sidebar = document.getElementById('dash-sidebar');
   document.getElementById('sidebar-collapse-btn').addEventListener('click', function () {
@@ -47,11 +43,14 @@
     sidebar.classList.toggle('mobile-open');
   });
 
-  // State
   let allRecords = [];
   let includeDemo = false;
   let questionnaireMap = {};
   let currentQrUrl = Config.getSurveyUrl();
+
+  function getLang() {
+    return I18n ? I18n.getLang() : 'ms';
+  }
 
   function toast(msg, type) {
     const c = document.getElementById('toast-container');
@@ -80,12 +79,11 @@
     }
   }
 
-  // View Switching
   const views = {
     summary: {
       el: document.getElementById('view-summary'),
       title: 'Summary Overview',
-      sub: 'Road Safety Program — Driver & Operator Behaviour Assessment analytics.'
+      sub: 'Driver Behaviour & Risk Profiling — Road Safety Program analytics.'
     },
     individual: {
       el: document.getElementById('view-individual'),
@@ -100,7 +98,7 @@
     report: {
       el: document.getElementById('view-report'),
       title: 'Printable Report',
-      sub: 'Clean aggregate Road Safety Program report ready for browser Print / Save PDF.'
+      sub: 'Clean aggregate Driver Behaviour & Risk Profiling report ready for browser Print / Save PDF.'
     }
   };
 
@@ -124,7 +122,6 @@
     });
   });
 
-  // Load Data
   async function refreshData() {
     try {
       const res = await DB.getSubmissions({
@@ -168,7 +165,7 @@
         deptSet.set(r.respondent.department, r.respondent.departmentLabel || r.respondent.department);
       }
     });
-    deptSelect.innerHTML = '<option value="">All Departments</option>';
+    deptSelect.innerHTML = '<option value="">All Shop / Jabatan</option>';
     deptSet.forEach(function (label, id) {
       const opt = document.createElement('option');
       opt.value = id;
@@ -177,9 +174,38 @@
     });
     deptSelect.value = prevDept;
 
+    const posSelect = document.getElementById('filter-pos');
+    const prevPos = posSelect.value;
+    const posSet = new Map();
+    Config.positions.forEach(function (p) { posSet.set(p.id, p.label); });
+    allRecords.forEach(function (r) {
+      if (r.respondent && r.respondent.position) {
+        posSet.set(r.respondent.position, r.respondent.positionLabel || r.respondent.position);
+      }
+    });
+    posSelect.innerHTML = '<option value="">All Jawatan</option>';
+    posSet.forEach(function (label, id) {
+      const opt = document.createElement('option');
+      opt.value = id;
+      opt.textContent = label;
+      posSelect.appendChild(opt);
+    });
+    posSelect.value = prevPos;
+
+    const shiftSelect = document.getElementById('filter-shift');
+    const prevShift = shiftSelect.value;
+    shiftSelect.innerHTML = '<option value="">All Syif</option>';
+    Config.shifts.forEach(function (s) {
+      const opt = document.createElement('option');
+      opt.value = s.code;
+      opt.textContent = s.label;
+      shiftSelect.appendChild(opt);
+    });
+    shiftSelect.value = prevShift;
+
     const classSelect = document.getElementById('filter-class');
     const prevClass = classSelect.value;
-    classSelect.innerHTML = '<option value="">All Classifications</option>';
+    classSelect.innerHTML = '<option value="">All Driver Profiles</option>';
     Config.classifications.forEach(function (c) {
       const opt = document.createElement('option');
       opt.value = c.id;
@@ -191,7 +217,6 @@
 
   function renderShiftDonut(shiftSummary, total) {
     const wrap = document.getElementById('shift-donut-wrap');
-    const colors = { A: '#183D36', B: '#0D9488', N: '#FFB648' };
     const size = 156;
     const cx = size / 2;
     const cy = size / 2;
@@ -206,7 +231,7 @@
           const len = frac * circ;
           const off = -cum * circ;
           cum += frac;
-          return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + (colors[s.shift] || '#183D36') + '" stroke-width="' + strokeW + '" stroke-dasharray="' + len.toFixed(2) + ' ' + (circ - len).toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')" />';
+          return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + s.color + '" stroke-width="' + strokeW + '" stroke-dasharray="' + len.toFixed(2) + ' ' + (circ - len).toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')" />';
         }).join('')
       : '';
 
@@ -214,8 +239,8 @@
       return (
         '<div class="legend-row">' +
           '<span style="display:inline-flex;align-items:center;gap:8px;font-weight:600;">' +
-            '<span class="legend-swatch" style="background:' + (colors[s.shift] || '#183D36') + ';"></span>' +
-            'Shift ' + escapeHtml(s.shift) +
+            '<span class="legend-swatch" style="background:' + s.color + ';"></span>' +
+            escapeHtml(s.label) +
           '</span>' +
           '<span class="tabular" style="color:var(--text-muted);font-size:12.5px;">' +
             '<strong>' + s.count + '</strong> (' + s.sharePct.toFixed(0) + '%) · Avg ' + (s.count ? s.avgScore.toFixed(1) : '—') +
@@ -230,10 +255,37 @@
         segs +
         '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" fill="#183D36" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800">' + total + '</text>' +
       '</svg>' +
-      '<div class="legend-list" style="min-width:170px;">' + legendRows + '</div>';
+      '<div class="legend-list" style="min-width:190px;">' + legendRows + '</div>';
+  }
+
+  function renderDashboardLegend() {
+    const lang = getLang();
+    const wrap = document.getElementById('dash-legend-grid');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    Config.getLegendProfiles().forEach(function (item) {
+      const bullets = lang === 'ms' ? item.bulletsMs : (item.bulletsEn || item.bulletsMs);
+      const card = document.createElement('div');
+      card.className = 'legend-card';
+      card.innerHTML =
+        '<div class="legend-card-head">' +
+          '<div style="display:flex;align-items:center;gap:10px;">' +
+            '<span class="legend-num-badge" style="background:' + item.color + '1A;color:' + item.color + ';">' + item.legendOrder + '</span>' +
+            '<div>' +
+              '<div style="font-family:var(--font-display);font-weight:800;font-size:15px;color:var(--primary);">' + escapeHtml(item.label) + '</div>' +
+              '<div style="font-size:12px;font-weight:600;color:' + item.color + ';">' + escapeHtml(item.subtitle) + ' · ' + item.minScore + '–' + item.maxScore + '/150</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<ul class="legend-bullets">' +
+          bullets.map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join('') +
+        '</ul>';
+      wrap.appendChild(card);
+    });
   }
 
   function renderSummary() {
+    const lang = getLang();
     const stats = Export.computeAnalytics(allRecords);
 
     document.getElementById('stat-total').textContent = String(stats.total);
@@ -241,14 +293,14 @@
     document.getElementById('stat-avg-pct').textContent = stats.total ? stats.avgPct.toFixed(1) + '%' : '—';
 
     const safeCount = stats.classCounts
-      .filter(function (c) { return c.id === 'defensive' || c.id === 'safety-conscious'; })
+      .filter(function (c) { return c.id === 'defensive' || c.id === 'rule-compliant'; })
       .reduce(function (s, c) { return s + c.count; }, 0);
     document.getElementById('stat-safe-share').textContent =
       stats.total ? Math.round((safeCount / stats.total) * 100) + '%' : '—';
 
     document.getElementById('summary-empty').classList.toggle('hidden', stats.total > 0);
 
-    // 1. Provisional 5-Band Classification Distribution
+    // 4-Profile Distribution
     const classWrap = document.getElementById('classification-bars');
     classWrap.innerHTML = '';
     stats.classCounts.forEach(function (c) {
@@ -265,22 +317,23 @@
       classWrap.appendChild(item);
     });
 
-    // 2. Shift Donut & Stats
     renderShiftDonut(stats.shiftSummary, stats.total);
+    renderDashboardLegend();
 
-    // 3. 10-Group Behaviour Trigger Analysis
+    // 10-Group Behaviour Trigger Analysis
     const trigWrap = document.getElementById('trigger-summary-bars');
     trigWrap.innerHTML = '';
     stats.triggerSummary.forEach(function (t) {
       let color = '#10B981';
       if (t.avgPercentage < 50) color = '#EF4444';
       else if (t.avgPercentage < 70) color = '#D97706';
-      else if (t.avgPercentage < 84) color = '#0D9488';
+      else if (t.avgPercentage < 84) color = '#0284C7';
 
+      const tLabel = lang === 'ms' ? (t.nameMs || t.name) : t.name;
       const item = document.createElement('div');
       item.innerHTML =
         '<div class="bar-item-head">' +
-          '<span class="bar-item-label">' + escapeHtml(t.name) + '</span>' +
+          '<span class="bar-item-label">' + escapeHtml(tLabel) + '</span>' +
           '<span class="bar-item-pct tabular">' +
             (stats.total ? t.avgScore.toFixed(1) + '/' + t.maxScore + ' (' + t.avgPercentage.toFixed(1) + '%)' : '—') +
           '</span>' +
@@ -289,7 +342,7 @@
       trigWrap.appendChild(item);
     });
 
-    // 4. Department Summary Table
+    // Shop / Jabatan Summary Table
     const deptBody = document.getElementById('dept-summary-body');
     deptBody.innerHTML = '';
     if (!stats.deptSummary.length) {
@@ -306,22 +359,48 @@
         deptBody.appendChild(tr);
       });
     }
+
+    // Jawatan Summary Table
+    const posBody = document.getElementById('pos-summary-body');
+    posBody.innerHTML = '';
+    if (!stats.positionSummary.length) {
+      posBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No position data yet.</td></tr>';
+    } else {
+      stats.positionSummary.forEach(function (p) {
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><strong>' + escapeHtml(p.name) + '</strong></td>' +
+          '<td class="tabular">' + p.count + '</td>' +
+          '<td class="tabular">' + p.sharePct.toFixed(1) + '%</td>' +
+          '<td class="tabular">' + p.avgScore.toFixed(1) + '</td>' +
+          '<td class="tabular">' + p.avgPct.toFixed(1) + '%</td>';
+        posBody.appendChild(tr);
+      });
+    }
   }
 
   function getFilteredRecords() {
     const q = (document.getElementById('table-search').value || '').trim().toLowerCase();
     const dept = document.getElementById('filter-dept').value;
+    const pos = document.getElementById('filter-pos').value;
     const shift = document.getElementById('filter-shift').value;
     const cls = document.getElementById('filter-class').value;
 
     return allRecords.filter(function (r) {
       const resp = r.respondent || {};
       if (dept && resp.department !== dept) return false;
+      if (pos && resp.position !== pos) return false;
       if (shift && resp.shift !== shift) return false;
       if (cls && (!r.classification || r.classification.id !== cls)) return false;
       if (q) {
-        const hay = [resp.fullName, resp.employeeId, resp.phoneNumber, resp.departmentLabel, r.submissionId]
-          .join(' ').toLowerCase();
+        const hay = [
+          resp.fullName,
+          resp.employeeId,
+          resp.positionLabel,
+          resp.departmentLabel,
+          resp.shiftLabel,
+          r.submissionId
+        ].join(' ').toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -349,9 +428,9 @@
           (r.isDemoData ? ' <span class="badge badge-amber" style="font-size:10px;padding:2px 7px;">DEMO</span>' : '') +
         '</td>' +
         '<td class="tabular">' + escapeHtml(resp.employeeId) + '</td>' +
-        '<td>' + escapeHtml(resp.departmentLabel || resp.department) + '</td>' +
-        '<td class="tabular">' + escapeHtml(resp.shift) + '</td>' +
-        '<td class="tabular">' + escapeHtml(resp.phoneNumber) + '</td>' +
+        '<td>' + escapeHtml(resp.positionLabel || resp.position || '—') + '</td>' +
+        '<td>' + escapeHtml(resp.departmentLabel || resp.department || '—') + '</td>' +
+        '<td class="tabular">' + escapeHtml(resp.shiftLabel || resp.shift || '—') + '</td>' +
         '<td class="tabular"><strong>' + r.totalScore + '</strong>/' + (r.maxScore || 150) + '</td>' +
         '<td class="tabular">' + Number(r.percentage || 0).toFixed(1) + '%</td>' +
         '<td><span class="cat-pill" style="background:' + cls.color + '1A;color:' + cls.color + ';">' + escapeHtml(cls.shortLabel || cls.label) + '</span></td>' +
@@ -365,13 +444,13 @@
     });
   }
 
-  ['table-search', 'filter-dept', 'filter-shift', 'filter-class'].forEach(function (id) {
+  ['table-search', 'filter-dept', 'filter-pos', 'filter-shift', 'filter-class'].forEach(function (id) {
     const el = document.getElementById(id);
+    if (!el) return;
     el.addEventListener('input', renderTable);
     el.addEventListener('change', renderTable);
   });
 
-  // RoadQuest Side Drawer for 30-Question Inspection
   const drawer = document.getElementById('detail-drawer');
   document.getElementById('drawer-close').addEventListener('click', function () {
     drawer.classList.remove('open');
@@ -381,11 +460,12 @@
   });
 
   function openDetailDrawer(r) {
+    const lang = getLang();
     const resp = r.respondent || {};
     const cls = r.classification || {};
     document.getElementById('drawer-name').textContent = resp.fullName || 'Respondent';
     document.getElementById('drawer-meta').textContent =
-      'ID: ' + (resp.employeeId || '—') + ' · Shift ' + (resp.shift || '—') + ' · ' + formatDate(r.submittedAt);
+      'No. ID: ' + (resp.employeeId || '—') + ' · ' + (resp.shiftLabel || resp.shift || '—') + ' · ' + formatDate(r.submittedAt);
 
     let itemsHtml = '';
     for (let q = 1; q <= 30; q++) {
@@ -394,14 +474,14 @@
       const ans = (r.answers && r.answers[k]) || '—';
       const sc = (r.scores && r.scores[k] != null) ? r.scores[k] : '—';
       const code = (r.profileCodes && r.profileCodes[k]) || '—';
-      const optText = qObj && qObj.options
-        ? ((qObj.options.find(function (o) { return o.key === ans; }) || {}).text || '')
-        : '';
+      const qText = qObj ? (lang === 'en' && qObj.question_en ? qObj.question_en : qObj.question) : 'Question ' + q;
+      const optObj = qObj && qObj.options ? qObj.options.find(function (o) { return o.key === ans; }) : null;
+      const optText = optObj ? (lang === 'en' && optObj.text_en ? optObj.text_en : optObj.text) : '';
 
       itemsHtml +=
         '<tr>' +
           '<td class="tabular"><strong>Q' + q + '</strong></td>' +
-          '<td style="font-size:12.5px;">' + escapeHtml(qObj ? qObj.question : 'Question ' + q) +
+          '<td style="font-size:12.5px;">' + escapeHtml(qText) +
             (optText ? '<div style="color:var(--primary);font-weight:600;margin-top:3px;">[' + ans + '] ' + escapeHtml(optText) + '</div>' : '') +
           '</td>' +
           '<td class="tabular"><strong>' + escapeHtml(ans) + '</strong></td>' +
@@ -416,11 +496,12 @@
 
     document.getElementById('drawer-body').innerHTML =
       '<div class="card-mint" style="padding:16px;margin-bottom:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;font-size:13px;">' +
-        '<div><span style="color:var(--text-muted);display:block;font-size:11px;">Department</span><strong>' + escapeHtml(resp.departmentLabel || resp.department) + '</strong></div>' +
-        '<div><span style="color:var(--text-muted);display:block;font-size:11px;">Phone Number</span><strong class="tabular">' + escapeHtml(resp.phoneNumber) + '</strong></div>' +
+        '<div><span style="color:var(--text-muted);display:block;font-size:11px;">Jawatan</span><strong>' + escapeHtml(resp.positionLabel || resp.position || '—') + '</strong></div>' +
+        '<div><span style="color:var(--text-muted);display:block;font-size:11px;">Shop / Jabatan</span><strong>' + escapeHtml(resp.departmentLabel || resp.department || '—') + '</strong></div>' +
+        '<div><span style="color:var(--text-muted);display:block;font-size:11px;">Syif</span><strong>' + escapeHtml(resp.shiftLabel || resp.shift || '—') + '</strong></div>' +
         '<div><span style="color:var(--text-muted);display:block;font-size:11px;">Overall Score</span><strong class="tabular">' + r.totalScore + '/150 (' + Number(r.percentage || 0).toFixed(1) + '%)</strong></div>' +
-        '<div><span style="color:var(--text-muted);display:block;font-size:11px;">Classification</span><strong style="color:' + (cls.color || '#183D36') + ';">' + escapeHtml(cls.label) + '</strong></div>' +
-        '<div style="grid-column:1/-1;"><span style="color:var(--text-muted);display:block;font-size:11px;">Recommended Intervention</span><strong>' + escapeHtml(r.intervention || cls.intervention) + '</strong></div>' +
+        '<div style="grid-column:1/-1;"><span style="color:var(--text-muted);display:block;font-size:11px;">Driver Profile</span><strong style="color:' + (cls.color || '#183D36') + ';">' + escapeHtml(cls.label) + (cls.subtitle ? ' (' + escapeHtml(cls.subtitle) + ')' : '') + '</strong></div>' +
+        '<div style="grid-column:1/-1;"><span style="color:var(--text-muted);display:block;font-size:11px;">Recommended Focus</span><strong>' + escapeHtml(r.intervention || cls.intervention) + '</strong></div>' +
       '</div>' +
       '<div style="margin-bottom:16px;"><div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px;">Trigger Scores</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' + triggersHtml + '</div></div>' +
       '<h3 style="font-size:15px;color:var(--primary);margin-bottom:10px;">All 30 Assessment Responses</h3>' +
@@ -434,7 +515,6 @@
     drawer.classList.add('open');
   }
 
-  // QR Code Access (strictly survey.html)
   function renderQrCode(url) {
     const safeUrl = String(url || '').trim();
     if (/admin-dashboard|admin-login/i.test(safeUrl)) {
@@ -479,42 +559,61 @@
     }
     const a = document.createElement('a');
     a.href = dataUrl;
-    a.download = 'RoadSense_V3_Survey_QR.png';
+    a.download = 'RoadSense_V4_Survey_QR.png';
     a.click();
   });
 
-  document.getElementById('qr-print-btn').addEventListener('click', function () {
+  document.getElementById('qr-print-btn').addEventListener('click', async function () {
     const container = document.getElementById('qr-code-container');
     const canvas = container.querySelector('canvas');
     const img = container.querySelector('img');
     const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
-    const win = window.open('', '_blank', 'width=680,height=820');
+
+    if (Logos && typeof Logos.resolveAll === 'function') {
+      await Logos.resolveAll().catch(function () {});
+    }
+    const resolvedLogos = Logos && typeof Logos.getResolvedLogos === 'function' ? Logos.getResolvedLogos() : {};
+    const mainLogoSrc = resolvedLogos && resolvedLogos.logo1 ? resolvedLogos.logo1.src : '';
+    const subLogoSrcs = ['logo2', 'logo3']
+      .map(function (k) { return resolvedLogos && resolvedLogos[k] ? resolvedLogos[k].src : null; })
+      .filter(Boolean);
+
+    const logoRowHtml = (mainLogoSrc || subLogoSrcs.length)
+      ? '<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:18px;flex-wrap:wrap;">' +
+          (mainLogoSrc ? '<img src="' + escapeHtml(mainLogoSrc) + '" alt="Main Logo" style="height:48px;width:auto;max-width:160px;object-fit:contain;" />' : '') +
+          subLogoSrcs.map(function (s) {
+            return '<img src="' + escapeHtml(s) + '" alt="Partner Logo" style="height:30px;width:auto;max-width:100px;object-fit:contain;" />';
+          }).join('') +
+        '</div>'
+      : '';
+
+    const win = window.open('', '_blank', 'width=680,height=840');
     if (!win) return;
     win.document.write(
-      '<!DOCTYPE html><html><head><title>RoadSense V3 QR Poster</title>' +
-      '<style>body{font-family:"Plus Jakarta Sans",Arial,sans-serif;text-align:center;padding:48px;background:#F8F7F2;color:#183D36;}' +
-      '.box{background:#FFFFFF;border:2px solid #183D36;border-radius:20px;padding:36px;max-width:480px;margin:0 auto;}' +
-      'h1{margin:0 0 8px;font-size:24px;}p{color:#61766B;font-size:14px;}' +
+      '<!DOCTYPE html><html><head><title>Driver Behaviour &amp; Risk Profiling QR Poster</title>' +
+      '<style>body{font-family:"Plus Jakarta Sans",Arial,sans-serif;text-align:center;padding:42px;background:#F8F7F2;color:#183D36;}' +
+      '.box{background:#FFFFFF;border:2px solid #183D36;border-radius:20px;padding:34px;max-width:500px;margin:0 auto;}' +
+      'h1{margin:0 0 8px;font-size:23px;}p{color:#61766B;font-size:14px;}' +
       '.url{font-family:monospace;font-size:12px;color:#183D36;background:#E3EDE3;padding:8px 12px;border-radius:8px;margin-top:16px;word-break:break-all;}</style></head>' +
-      '<body><div class="box"><h1>Road Safety Program</h1>' +
-      '<p><strong>Driver &amp; Operator Behaviour Assessment</strong></p>' +
-      '<p>Scan this QR code with your smartphone camera to begin the assessment.</p>' +
-      (dataUrl ? '<img src="' + dataUrl + '" width="260" height="260" alt="Assessment QR Code" style="margin:20px 0;"/>' : '') +
+      '<body><div class="box">' + logoRowHtml +
+      '<h1>Driver Behaviour &amp; Risk Profiling</h1>' +
+      '<p><strong>KENALI KARAKTER ANDA SEBAGAI PEMANDU / PENUNGGANG MOTOSIKAL</strong></p>' +
+      '<p>Imbas kod QR ini dengan kamera telefon pintar anda untuk memulakan survey (Bahagian A, B &amp; C).</p>' +
+      (dataUrl ? '<img src="' + dataUrl + '" width="260" height="260" alt="Assessment QR Code" style="margin:18px 0;"/>' : '') +
       '<div class="url">' + escapeHtml(currentQrUrl) + '</div>' +
-      '<p style="margin-top:20px;font-size:11px;color:#61766B;">Internal Staff Assessment · Powered by Netlify</p>' +
+      '<p style="margin-top:18px;font-size:11px;color:#61766B;">Internal Staff Road Safety Program · RoadSense V4</p>' +
       '</div><script>window.onload=function(){window.print();};<\/script></body></html>'
     );
     win.document.close();
   });
 
-  // Printable Report (Aggregate by default; PII opt-in)
   function renderPrintableReport() {
     const stats = Export.computeAnalytics(allRecords);
     const includePii = document.getElementById('print-include-pii').checked;
     const wrap = document.getElementById('printable-report-body');
 
     const classRows = stats.classCounts.map(function (c) {
-      return '<tr><td>' + escapeHtml(c.label) + '</td><td class="tabular">' + c.range + '</td><td class="tabular">' + c.count + '</td><td class="tabular">' + c.percentage.toFixed(1) + '%</td><td>' + escapeHtml(c.intervention) + '</td></tr>';
+      return '<tr><td>' + escapeHtml(c.label) + ' (' + escapeHtml(c.subtitle) + ')</td><td class="tabular">' + c.range + '</td><td class="tabular">' + c.count + '</td><td class="tabular">' + c.percentage.toFixed(1) + '%</td><td>' + escapeHtml(c.intervention) + '</td></tr>';
     }).join('');
 
     const triggerRows = stats.triggerSummary.map(function (t) {
@@ -525,39 +624,45 @@
       return '<tr><td>' + escapeHtml(d.name) + '</td><td class="tabular">' + d.count + '</td><td class="tabular">' + d.avgScore.toFixed(1) + ' / 150</td><td class="tabular">' + d.avgPct.toFixed(1) + '%</td></tr>';
     }).join('') || '<tr><td colspan="4">No records</td></tr>';
 
+    const posRows = stats.positionSummary.map(function (p) {
+      return '<tr><td>' + escapeHtml(p.name) + '</td><td class="tabular">' + p.count + '</td><td class="tabular">' + p.avgScore.toFixed(1) + ' / 150</td><td class="tabular">' + p.avgPct.toFixed(1) + '%</td></tr>';
+    }).join('') || '<tr><td colspan="4">No records</td></tr>';
+
     const shiftRows = stats.shiftSummary.map(function (s) {
-      return '<tr><td>Shift ' + escapeHtml(s.shift) + '</td><td class="tabular">' + s.count + '</td><td class="tabular">' + (s.count ? s.avgScore.toFixed(1) + ' / 150' : '—') + '</td><td class="tabular">' + (s.count ? s.avgPct.toFixed(1) + '%' : '—') + '</td></tr>';
+      return '<tr><td>' + escapeHtml(s.label) + '</td><td class="tabular">' + s.count + '</td><td class="tabular">' + (s.count ? s.avgScore.toFixed(1) + ' / 150' : '—') + '</td><td class="tabular">' + (s.count ? s.avgPct.toFixed(1) + '%' : '—') + '</td></tr>';
     }).join('');
 
     let piiSection = '';
     if (includePii && allRecords.length > 0) {
       const piiRows = allRecords.map(function (r) {
         const resp = r.respondent || {};
-        return '<tr><td>' + escapeHtml(resp.fullName) + '</td><td class="tabular">' + escapeHtml(resp.employeeId) + '</td><td>' + escapeHtml(resp.departmentLabel || resp.department) + '</td><td class="tabular">' + escapeHtml(resp.shift) + '</td><td class="tabular">' + r.totalScore + '/150 (' + Number(r.percentage || 0).toFixed(1) + '%)</td><td>' + escapeHtml(r.classification ? r.classification.shortLabel : '') + '</td></tr>';
+        return '<tr><td>' + escapeHtml(resp.fullName) + '</td><td class="tabular">' + escapeHtml(resp.employeeId) + '</td><td>' + escapeHtml(resp.positionLabel || resp.position) + '</td><td>' + escapeHtml(resp.departmentLabel || resp.department) + '</td><td class="tabular">' + escapeHtml(resp.shiftLabel || resp.shift) + '</td><td class="tabular">' + r.totalScore + '/150 (' + Number(r.percentage || 0).toFixed(1) + '%)</td><td>' + escapeHtml(r.classification ? r.classification.shortLabel : '') + '</td></tr>';
       }).join('');
       piiSection =
         '<h3 style="margin-top:24px;margin-bottom:8px;color:var(--primary);">Individual Respondent Appendix (Authorized Admin Selection)</h3>' +
-        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Name</th><th>Employee ID</th><th>Department</th><th>Shift</th><th>Score</th><th>Classification</th></tr></thead><tbody>' + piiRows + '</tbody></table></div>';
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>Nama</th><th>No. ID</th><th>Jawatan</th><th>Shop / Jabatan</th><th>Syif</th><th>Skor</th><th>Profil</th></tr></thead><tbody>' + piiRows + '</tbody></table></div>';
     }
 
     wrap.innerHTML =
       '<div style="border-bottom:2px solid var(--border);padding-bottom:16px;margin-bottom:20px;">' +
         '<h2 style="font-size:22px;color:var(--primary);margin-bottom:4px;">' + escapeHtml(Config.programTitle) + '</h2>' +
-        '<div style="font-size:13px;color:var(--text-muted);">Generated on ' + escapeHtml(formatDate(new Date().toISOString())) + ' · Scoring Version: ' + escapeHtml(Config.scoringVersion) + ' (Provisional)</div>' +
+        '<div style="font-size:13px;color:var(--text-muted);">Generated on ' + escapeHtml(formatDate(new Date().toISOString())) + ' · Version: ' + escapeHtml(Config.scoringVersion) + '</div>' +
       '</div>' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;">' +
         '<div class="print-card" style="padding:14px;border-radius:12px;border:1px solid var(--border);"><div style="font-size:12px;color:var(--text-muted);">Total Respondents</div><div class="tabular" style="font-size:24px;font-weight:800;color:var(--primary);">' + stats.total + '</div></div>' +
         '<div class="print-card" style="padding:14px;border-radius:12px;border:1px solid var(--border);"><div style="font-size:12px;color:var(--text-muted);">Average Score</div><div class="tabular" style="font-size:24px;font-weight:800;color:var(--primary);">' + (stats.total ? stats.avgScore.toFixed(1) + ' / 150' : '—') + '</div></div>' +
         '<div class="print-card" style="padding:14px;border-radius:12px;border:1px solid var(--border);"><div style="font-size:12px;color:var(--text-muted);">Average Percentage</div><div class="tabular" style="font-size:24px;font-weight:800;color:var(--primary);">' + (stats.total ? stats.avgPct.toFixed(1) + '%' : '—') + '</div></div>' +
       '</div>' +
-      '<h3 style="margin-bottom:8px;color:var(--primary);">Behaviour Classification Distribution (Provisional)</h3>' +
-      '<div class="table-wrap"><table class="data-table"><thead><tr><th>Classification</th><th>Score Band</th><th>Count</th><th>%</th><th>Intervention Guide</th></tr></thead><tbody>' + classRows + '</tbody></table></div>' +
+      '<h3 style="margin-bottom:8px;color:var(--primary);">Driver Profile Distribution (4 Categories)</h3>' +
+      '<div class="table-wrap"><table class="data-table"><thead><tr><th>Driver Profile</th><th>Score Band</th><th>Count</th><th>%</th><th>Recommended Focus</th></tr></thead><tbody>' + classRows + '</tbody></table></div>' +
       '<h3 style="margin-top:22px;margin-bottom:8px;color:var(--primary);">Behaviour Trigger Analysis (10 Groups)</h3>' +
       '<div class="table-wrap"><table class="data-table"><thead><tr><th>Trigger</th><th>Questions</th><th>Avg Score</th><th>Avg %</th></tr></thead><tbody>' + triggerRows + '</tbody></table></div>' +
       '<div class="charts-grid-even" style="margin-top:22px;">' +
-        '<div><h3 style="margin-bottom:8px;color:var(--primary);">Department Summary</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Department</th><th>Count</th><th>Avg Score</th><th>Avg %</th></tr></thead><tbody>' + deptRows + '</tbody></table></div></div>' +
-        '<div><h3 style="margin-bottom:8px;color:var(--primary);">Shift Summary</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Shift</th><th>Count</th><th>Avg Score</th><th>Avg %</th></tr></thead><tbody>' + shiftRows + '</tbody></table></div></div>' +
+        '<div><h3 style="margin-bottom:8px;color:var(--primary);">Shop / Jabatan Summary</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Shop / Jabatan</th><th>Count</th><th>Avg Score</th><th>Avg %</th></tr></thead><tbody>' + deptRows + '</tbody></table></div></div>' +
+        '<div><h3 style="margin-bottom:8px;color:var(--primary);">Jawatan Summary</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Jawatan</th><th>Count</th><th>Avg Score</th><th>Avg %</th></tr></thead><tbody>' + posRows + '</tbody></table></div></div>' +
       '</div>' +
+      '<h3 style="margin-top:22px;margin-bottom:8px;color:var(--primary);">Syif / Shift Summary</h3>' +
+      '<div class="table-wrap"><table class="data-table"><thead><tr><th>Syif</th><th>Count</th><th>Avg Score</th><th>Avg %</th></tr></thead><tbody>' + shiftRows + '</tbody></table></div>' +
       piiSection +
       '<p style="margin-top:22px;font-size:12px;color:var(--text-muted);">' + escapeHtml(Config.assessmentDisclaimer) + '</p>';
   }
@@ -571,17 +676,15 @@
     setTimeout(function () { window.print(); }, 150);
   });
 
-  // 4-Sheet Excel Export
   document.getElementById('export-xlsx-btn').addEventListener('click', function () {
     try {
-      const file = Export.exportToExcel(allRecords, 'RoadSense_V3_Assessment');
+      const file = Export.exportToExcel(allRecords, 'RoadSense_V4_Driver_Behaviour');
       toast('Exported ' + file, 'success');
     } catch (err) {
       toast(err.message || 'Excel export failed.', 'error');
     }
   });
 
-  // Demo Data Controls
   document.getElementById('toggle-demo-btn').addEventListener('click', function () {
     includeDemo = !includeDemo;
     refreshData();
@@ -603,6 +706,10 @@
     includeDemo = false;
     await refreshData();
     toast('Synthetic demo data cleared.');
+  });
+
+  window.addEventListener('roadsense:langchange', function () {
+    renderSummary();
   });
 
   Questionnaire.load()

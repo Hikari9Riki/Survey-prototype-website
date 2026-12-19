@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Assessment Result — RoadSense V3</title>
+  <title>Bahagian C: Keputusan Survey — Driver Behaviour &amp; Risk Profiling</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -12,14 +12,20 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="index.html" class="brand" aria-label="RoadSense V3 Home">
+      <a href="index.html" class="brand" aria-label="Driver Behaviour &amp; Risk Profiling Home">
         <span class="brand-mark" data-rq-icon="brand"></span>
-        <span>RoadSense</span>
-        <span class="brand-tag">Road Safety Program</span>
+        <img class="brand-logo-main hidden" data-logo-slot="main" alt="" />
+        <span class="brand-sub-logos hidden" data-logo-slot="sub-wrap"></span>
+        <span data-i18n="brandName">Driver Behaviour &amp; Risk Profiling</span>
+        <span class="brand-tag" data-i18n="brandTag">Program Keselamatan Jalan Raya</span>
       </a>
       <nav class="topbar-links" aria-label="Result navigation">
-        <a href="index.html" class="btn btn-ghost btn-sm">Back to Home</a>
-        <a href="survey.html" class="btn btn-primary btn-sm">New Assessment</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="ms" aria-pressed="true">BM</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="index.html" class="btn btn-ghost btn-sm" data-i18n="navHome">Utama</a>
+        <a href="survey.html" class="btn btn-primary btn-sm" data-i18n="navNewSurvey">Survey Baru</a>
       </nav>
     </div>
   </header>
@@ -29,58 +35,71 @@
     <section id="result-empty" class="card hidden" style="max-width:560px;margin:40px auto;text-align:center;">
       <div class="eyebrow" style="margin-bottom:14px;">
         <span class="eyebrow-dot"></span>
-        No Assessment Result Found
+        <span data-i18n="resultEyebrow">Bahagian C · Keputusan Survey</span>
       </div>
-      <h1 style="font-size:26px;color:var(--primary);">Complete the 30 checkpoints first</h1>
-      <p style="margin-top:10px;color:var(--text-muted);">
-        We couldn't find a recent assessment submission in this session. Complete the 30-scenario Road Safety Program assessment to view your score and trigger analysis.
+      <h1 style="font-size:26px;color:var(--primary);" data-i18n="resultEmptyHeading">Lengkapkan Bahagian A &amp; B dahulu</h1>
+      <p style="margin-top:10px;color:var(--text-muted);" data-i18n="resultEmptyDesc">
+        Tiada keputusan penilaian ditemui dalam sesi ini. Lengkapkan borang dan 30 soalan untuk melihat profil anda.
       </p>
       <div style="margin-top:24px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-        <a href="survey.html" class="btn btn-primary">Start Assessment</a>
-        <a href="index.html" class="btn btn-outline">Back to Home</a>
+        <a href="survey.html" class="btn btn-primary" data-i18n="navStartSurvey">Mula Survey</a>
+        <a href="index.html" class="btn btn-outline" data-i18n="navHome">Utama</a>
       </div>
     </section>
 
-    <!-- Section C: Assessment Results -->
+    <!-- Bahagian C: Keputusan Survey -->
     <div id="result-content" class="hidden">
-      <!-- Primary Result Hero Card (RoadQuest Style) -->
       <section class="result-hero-card" aria-labelledby="result-classification">
         <div>
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
-            Section C · Assessment Complete
+            <span data-i18n="resultEyebrow">Bahagian C · Keputusan Survey</span>
           </div>
           <h1 class="result-nickname" id="result-classification">—</h1>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;" id="result-badges"></div>
           <p id="result-meta-line" style="margin-top:14px;font-size:14px;color:var(--text-muted);"></p>
           <p id="result-desc" style="margin-top:12px;font-size:15.5px;color:var(--text);line-height:1.65;"></p>
+          <ul class="legend-bullets" id="result-hero-bullets" style="margin-top:10px;"></ul>
 
           <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;">
             <button type="button" class="btn btn-accent" id="btn-download-card">
               <span data-rq-icon="download" data-rq-cls="icon icon-sm"></span>
-              Download Result Card (PNG)
+              <span data-i18n="resultDownloadBtn">Muat Turun Kad Keputusan (PNG)</span>
             </button>
             <a href="survey.html" class="btn btn-outline">
               <span data-rq-icon="refresh" data-rq-cls="icon icon-sm"></span>
-              New Assessment
+              <span data-i18n="resultNewBtn">Jawab Semula</span>
             </a>
           </div>
-          <p style="margin-top:8px;font-size:12px;color:var(--text-muted);">
-            Privacy note: The downloaded PNG card contains your score, provisional classification, and top triggers only—no employee name, ID, or phone number is included.
+          <p style="margin-top:8px;font-size:12px;color:var(--text-muted);" data-i18n="resultPrivacyNote">
+            Nota privasi: Kad PNG yang dimuat turun hanya memaparkan skor, profil pemandu dan pencetus utama tanpa Nama atau No. ID.
           </p>
         </div>
 
         <div class="result-art-stage">
           <div id="result-personality-art" style="width:180px;height:140px;"></div>
           <div style="margin-top:8px;">
-            <span style="font-size:11.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);font-weight:700;">Overall Score</span>
+            <span style="font-size:11.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);font-weight:700;" data-i18n="resultOverallLabel">Skor Keseluruhan</span>
             <div id="result-score-num" class="tabular" style="font-family:var(--font-display);font-size:38px;font-weight:800;line-height:1.1;color:var(--primary);">0/150</div>
             <div id="result-pct" class="tabular" style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--text-muted);margin-top:4px;">0.0%</div>
           </div>
         </div>
       </section>
 
-      <!-- Provisional Threshold Notice -->
+      <!-- Official 4-Profile Legend -->
+      <section class="card" style="margin-bottom:24px;" aria-labelledby="legend-heading">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+          <div>
+            <h2 id="legend-heading" style="font-size:21px;color:var(--primary);" data-i18n="resultLegendHeading">Legenda Profil Pemandu (4 Kategori)</h2>
+            <p style="font-size:14px;color:var(--text-muted);margin-top:4px;" data-i18n="resultLegendSub">
+              Rujukan lengkap bagi keempat-empat profil tingkah laku pemanduan dan penunggangan.
+            </p>
+          </div>
+          <span class="badge tabular">1 – 4 Legend</span>
+        </div>
+        <div id="profile-legend-grid" class="legend-grid-4"></div>
+      </section>
+
       <div class="alert alert-warn" style="margin-bottom:24px;" role="note">
         <span data-rq-icon="info" data-rq-cls="icon icon-md" style="flex-shrink:0;"></span>
         <div id="provisional-notice-text"></div>
@@ -89,44 +108,41 @@
       <!-- Animated 5-Segment Response Profile Donut + Breakdown -->
       <section class="result-grid">
         <div class="card">
-          <h2 style="font-size:20px;color:var(--primary);">Response Profile Mix</h2>
-          <p style="font-size:14px;color:var(--text-muted);margin-top:4px;">
-            Distribution of your 30 workplace scenario responses across profile codes D, S, T, R, and H.
+          <h2 style="font-size:20px;color:var(--primary);" data-i18n="resultMixHeading">Taburan Profil Jawapan</h2>
+          <p style="font-size:14px;color:var(--text-muted);margin-top:4px;" data-i18n="resultMixSub">
+            Pecahan 30 jawapan anda mengikut kod profil D, S, T, R dan H.
           </p>
           <div class="donut-stage" id="donut-stage"></div>
         </div>
 
         <div class="card">
-          <h2 style="font-size:20px;color:var(--primary);">Profile Code Breakdown</h2>
-          <p style="font-size:14px;color:var(--text-muted);margin-top:4px;margin-bottom:20px;">
-            Count and share across all 30 scenarios (D=5, S=4, T=3, R=2, H=1).
+          <h2 style="font-size:20px;color:var(--primary);" data-i18n="resultBarsHeading">Perincian Kod Skor</h2>
+          <p style="font-size:14px;color:var(--text-muted);margin-top:4px;margin-bottom:20px;" data-i18n="resultBarsSub">
+            Kiraan bagi setiap kod penilaian (D=5, S=4, T=3, R=2, H=1).
           </p>
           <div class="breakdown-list" id="result-bars"></div>
         </div>
       </section>
 
-      <!-- Intervention Guide & Constructive Safety Tips -->
+      <!-- Coaching Guide & Constructive Safety Tips -->
       <section class="result-grid">
         <div class="card">
-          <h2 style="font-size:20px;color:var(--primary);">Workbook Intervention Guide</h2>
-          <p style="font-size:14px;color:var(--text-muted);margin-top:4px;">
-            Recommended coaching pathway aligned with your provisional behaviour profile.
+          <h2 style="font-size:20px;color:var(--primary);" data-i18n="resultGuideHeading">Cadangan Bimbingan &amp; Tindakan</h2>
+          <p style="font-size:14px;color:var(--text-muted);margin-top:4px;" data-i18n="resultGuideSub">
+            Langkah susulan membina selaras dengan profil tingkah laku anda.
           </p>
           <div class="card-mint" style="margin-top:18px;padding:20px;">
-            <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--primary);">
-              Recommended Intervention
+            <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--primary);" data-i18n="resultInterventionLabel">
+              Fokus Bimbingan Disyorkan
             </span>
             <div id="result-intervention" style="font-family:var(--font-display);font-size:21px;font-weight:800;color:var(--primary);margin-top:6px;"></div>
-            <p style="margin-top:8px;font-size:13.5px;color:var(--text-muted);">
-              Intended for supportive coaching and safety reinforcement—never as the sole basis for disciplinary action.
-            </p>
           </div>
         </div>
 
         <div class="card">
-          <h2 style="font-size:20px;color:var(--primary);">Constructive Safety Guidance</h2>
-          <p style="font-size:14px;color:var(--text-muted);margin-top:4px;">
-            Practical, everyday habits to support safer workplace driving and operating.
+          <h2 style="font-size:20px;color:var(--primary);" data-i18n="resultTipsHeading">Panduan Keselamatan Praktikal</h2>
+          <p style="font-size:14px;color:var(--text-muted);margin-top:4px;" data-i18n="resultTipsSub">
+            Amalan harian untuk pemanduan dan penunggangan yang lebih selamat.
           </p>
           <ul class="tips-list" id="result-tips"></ul>
         </div>
@@ -136,9 +152,9 @@
       <section class="card" style="margin-bottom:24px;">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
           <div>
-            <h2 style="font-size:20px;color:var(--primary);">Behaviour Trigger Analysis</h2>
-            <p style="font-size:14px;color:var(--text-muted);margin-top:4px;">
-              Independent breakdown across the 10 workplace trigger groups defined in the assessment workbook.
+            <h2 style="font-size:20px;color:var(--primary);" data-i18n="resultTriggersHeading">Analisis Pencetus Tingkah Laku (10 Kumpulan)</h2>
+            <p style="font-size:14px;color:var(--text-muted);margin-top:4px;" data-i18n="resultTriggersSub">
+              Pecahan skor merentasi 10 situasi pencetus risiko di jalan raya dan tempat kerja.
             </p>
           </div>
           <span class="badge tabular">10 Trigger Groups</span>
@@ -146,21 +162,19 @@
         <div id="trigger-bars" class="trigger-grid-2"></div>
       </section>
 
-      <!-- Constructive Non-Diagnostic Disclaimer -->
       <div class="alert alert-info" style="margin-top:4px;" role="note">
         <span data-rq-icon="info" data-rq-cls="icon icon-md" style="flex-shrink:0;"></span>
         <div id="result-disclaimer"></div>
       </div>
 
-      <!-- Bottom Actions -->
       <div class="result-actions-bar">
         <a href="index.html" class="btn btn-outline">
           <span data-rq-icon="home" data-rq-cls="icon icon-sm"></span>
-          Back to Home
+          <span data-i18n="navHome">Utama</span>
         </a>
         <a href="survey.html" class="btn btn-primary">
           <span data-rq-icon="refresh" data-rq-cls="icon icon-sm"></span>
-          Start New Assessment
+          <span data-i18n="navNewSurvey">Survey Baru</span>
         </a>
       </div>
     </div>
@@ -168,7 +182,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span style="font-size:13px;color:var(--text-muted);">RoadSense V3 · Internal Road Safety Program</span>
+      <span style="font-size:13px;color:var(--text-muted);">RoadSense V4 · Driver Behaviour &amp; Risk Profiling</span>
       <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer" class="netlify-badge">
         <span class="netlify-dot" aria-hidden="true"></span>
         Powered by Netlify
@@ -179,6 +193,8 @@
   <div id="toast-container" aria-live="assertive"></div>
 
   <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/logos.js"></script>
   <script src="js/scoring.js"></script>
   <script src="js/database.js"></script>
   <script src="js/illustrations.js"></script>

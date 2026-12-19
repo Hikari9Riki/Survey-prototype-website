@@ -544,17 +544,20 @@ function getPersonalityIllustration(key) {
       <path d="M36 112h28M74 112h40M122 112h18" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
     </svg>`,
     cautious: `<svg viewBox="0 0 180 140" fill="none" aria-hidden="true">
-      <circle cx="90" cy="70" r="56" fill="#6366f1" opacity="0.13"/>
-      <circle cx="90" cy="70" r="42" fill="#FFFFFF" stroke="#6366f1" stroke-width="3.5"/>
-      <circle cx="90" cy="70" r="28" fill="#EEF0FF" stroke="#6366f1" stroke-width="2" stroke-dasharray="5 5"/>
+      <circle cx="90" cy="70" r="56" fill="#0284C7" opacity="0.13"/>
+      <circle cx="90" cy="70" r="42" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.5"/>
+      <circle cx="90" cy="70" r="28" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" stroke-dasharray="5 5"/>
       <polygon points="108,52 96,76 72,88 84,64" fill="#183D36"/>
-      <polygon points="108,52 96,76 84,64" fill="#6366f1"/>
+      <polygon points="108,52 96,76 84,64" fill="#0284C7"/>
       <circle cx="90" cy="70" r="4.5" fill="#FFB648"/>
     </svg>`
   };
-  // Support both original keys and V3 Excel classification IDs
+  // V4 4-profile IDs + backward aliases
   const aliases = {
     'defensive': art.defensive,
+    'rule-compliant': art.cautious,
+    'distracted-reactive': art.speeder,
+    'risk-taker': art.riskTaker,
     'safety-conscious': art.cautious,
     'situational': art.speeder,
     'risk-taking': art.riskTaker,
@@ -565,6 +568,9 @@ function getPersonalityIllustration(key) {
 
 const RQ_CLASS_ICONS = {
   'defensive': 'defensive',
+  'rule-compliant': 'cautious',
+  'distracted-reactive': 'compass',
+  'risk-taker': 'riskTaker',
   'safety-conscious': 'cautious',
   'situational': 'compass',
   'risk-taking': 'riskTaker',

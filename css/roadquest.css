@@ -2358,3 +2358,204 @@ table.data-table {
     break-inside: avoid;
   }
 }
+
+
+/* ==========================================================================
+   RoadSense V4 — Logos, Language Switcher, Intro Card, 7-Shift Grid, Legend
+   ========================================================================== */
+
+.brand-logo-main {
+  height: 40px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.brand-sub-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 10px;
+  margin-left: 4px;
+  border-left: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.brand-logo-sub {
+  height: 26px;
+  width: auto;
+  max-width: 96px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.footer-logo-img {
+  height: 24px;
+  width: auto;
+  max-width: 96px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  border: 1px solid var(--border-strong);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.lang-btn:hover {
+  color: var(--primary);
+}
+
+.lang-btn.active {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.survey-intro-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F2F7F3 100%);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.survey-intro-heading {
+  font-size: clamp(19px, 2.5vw, 24px);
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.015em;
+  margin-top: 10px;
+}
+
+.survey-intro-body {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.shift-grid-v4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 10px;
+}
+
+.shift-grid-v4 .vehicle-card {
+  padding: 14px 10px;
+}
+
+.shift-grid-v4 .shift-badge-circle {
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+}
+
+.other-specify-wrap {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  border: 1px dashed var(--border-strong);
+}
+
+.legend-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+.legend-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.legend-card.is-current-profile {
+  border-width: 2px;
+  border-color: var(--legend-color, var(--primary));
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--surface-soft) 100%);
+  box-shadow: var(--shadow-md);
+}
+
+.legend-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.legend-num-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.legend-bullets {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.textarea-like {
+  resize: vertical;
+}
+
+@media (max-width: 680px) {
+  .brand-tag {
+    display: none;
+  }
+  .brand-logo-main {
+    height: 32px;
+    max-width: 110px;
+  }
+  .brand-logo-sub {
+    height: 22px;
+    max-width: 72px;
+  }
+  .survey-intro-card {
+    padding: 20px;
+  }
+}

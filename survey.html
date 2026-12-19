@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Behaviour Assessment — RoadSense V3</title>
+  <title>Driver Behaviour &amp; Risk Profiling — RoadSense V4</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -12,25 +12,31 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="index.html" class="brand" aria-label="RoadSense V3 Home">
+      <a href="index.html" class="brand" aria-label="Driver Behaviour &amp; Risk Profiling Home">
         <span class="brand-mark" data-rq-icon="brand"></span>
-        <span>RoadSense</span>
-        <span class="brand-tag">Road Safety Program</span>
+        <img class="brand-logo-main hidden" data-logo-slot="main" alt="" />
+        <span class="brand-sub-logos hidden" data-logo-slot="sub-wrap"></span>
+        <span data-i18n="brandName">Driver Behaviour &amp; Risk Profiling</span>
+        <span class="brand-tag" data-i18n="brandTag">Program Keselamatan Jalan Raya</span>
       </a>
       <nav class="topbar-links" aria-label="Survey navigation">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="ms" aria-pressed="true">BM</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
         <a href="index.html" class="btn btn-ghost btn-sm">
           <span data-rq-icon="home" data-rq-cls="icon icon-sm"></span>
-          Home
+          <span data-i18n="navHome">Utama</span>
         </a>
       </nav>
     </div>
   </header>
 
   <main class="container-narrow survey-shell">
-    <!-- RoadQuest Journey Road Progress Component (Adapted for 30 Checkpoints) -->
+    <!-- Journey Road Progress Component -->
     <section class="journey-progress-card" aria-label="Assessment journey progress">
       <div class="journey-progress-top">
-        <span class="journey-stage-label" id="journey-stage-label">Section A · Respondent Information</span>
+        <span class="journey-stage-label" id="journey-stage-label">Bahagian A · Maklumat Pekerja</span>
         <span class="journey-pct-pill tabular" id="journey-pct-pill">0% Complete</span>
       </div>
 
@@ -43,7 +49,7 @@
       </div>
 
       <div class="cp-jump-bar hidden" id="cp-jump-bar">
-        <span id="cp-answered-summary" class="tabular">0 of 30 checkpoints answered</span>
+        <span id="cp-answered-summary" class="tabular">0 / 30</span>
         <button type="button" class="cp-jump-toggle" id="cp-jump-toggle" aria-expanded="false" aria-controls="cp-grid-30">
           Show all 30 checkpoints
         </button>
@@ -51,29 +57,42 @@
       <div class="cp-grid-30 hidden" id="cp-grid-30" role="navigation" aria-label="30 assessment checkpoints"></div>
     </section>
 
-    <!-- SECTION A: Respondent Information -->
+    <!-- Verbatim Survey Intro Card (Visible on Bahagian A / Entry) -->
+    <section class="survey-intro-card" id="survey-intro-card" aria-labelledby="survey-intro-heading">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Driver Behaviour &amp; Risk Profiling</span>
+      </div>
+      <h2 class="survey-intro-heading" id="survey-intro-heading">
+        KENALI KARAKTER ANDA SEBAGAI PEMANDU / PENUNGGANG MOTOSIKAL
+      </h2>
+      <div class="survey-intro-body" id="survey-intro-body"></div>
+    </section>
+
+    <!-- BAHAGIAN A: Maklumat Pekerja -->
     <section class="card" id="step-details" aria-labelledby="prep-heading">
       <div class="eyebrow" style="margin-bottom:14px;">
         <span class="eyebrow-dot"></span>
-        Section A · Respondent Information
+        <span data-i18n="stepATitle">Bahagian A · Maklumat Pekerja</span>
       </div>
-      <h1 id="prep-heading" style="font-size:clamp(24px, 3.2vw, 32px);color:var(--primary);">
-        Before we hit the road...
+      <h1 id="prep-heading" style="font-size:clamp(22px, 3vw, 30px);color:var(--primary);" data-i18n="surveyHeadingA">
+        Bahagian A: Maklumat Pekerja
       </h1>
-      <p style="margin-top:8px;color:var(--text-muted);font-size:15px;">
-        Enter your internal staff details below to prepare your 30 workplace driving and operating checkpoints.
+      <p style="margin-top:8px;color:var(--text-muted);font-size:15px;" data-i18n="surveySubA">
+        Lengkapkan maklumat pekerja anda di bawah sebelum menjawab 30 soalan Bahagian B.
       </p>
 
       <form id="details-form" novalidate style="margin-top:24px;">
         <div class="form-grid">
           <div class="field full">
-            <label for="fullName">Full Name / Nama Penuh <span aria-hidden="true" style="color:var(--danger);">*</span></label>
+            <label for="fullName"><span data-i18n="labelFullName">Nama</span> <span aria-hidden="true" style="color:var(--danger);">*</span></label>
             <input
               type="text"
               id="fullName"
               name="fullName"
               class="input"
-              placeholder="e.g. Aiman bin Aziz"
+              placeholder="cth. Aiman bin Aziz"
+              data-i18n-placeholder="phFullName"
               maxlength="120"
               autocomplete="name"
               required
@@ -82,13 +101,14 @@
           </div>
 
           <div class="field">
-            <label for="employeeId">Employee ID / ID Pekerja <span aria-hidden="true" style="color:var(--danger);">*</span></label>
+            <label for="employeeId"><span data-i18n="labelEmployeeId">No. ID</span> <span aria-hidden="true" style="color:var(--danger);">*</span></label>
             <input
               type="text"
               id="employeeId"
               name="employeeId"
               class="input tabular"
-              placeholder="e.g. 004821"
+              placeholder="cth. 004821"
+              data-i18n-placeholder="phEmployeeId"
               maxlength="40"
               required
             />
@@ -96,54 +116,65 @@
           </div>
 
           <div class="field">
-            <label for="phoneNumber">Phone Number / Nombor Telefon <span aria-hidden="true" style="color:var(--danger);">*</span></label>
-            <input
-              type="tel"
-              id="phoneNumber"
-              name="phoneNumber"
-              class="input tabular"
-              placeholder="e.g. 012-3456789"
-              maxlength="25"
-              autocomplete="tel"
-              required
-            />
-            <span class="field-error" id="err-phoneNumber" role="alert"></span>
+            <label for="position"><span data-i18n="labelPosition">Jawatan</span> <span aria-hidden="true" style="color:var(--danger);">*</span></label>
+            <select id="position" name="position" class="input" required>
+              <option value="" data-i18n="optSelectPosition">-- Pilih Jawatan --</option>
+            </select>
+            <span class="field-error" id="err-position" role="alert"></span>
+            <div class="other-specify-wrap hidden" id="position-other-wrap">
+              <label for="positionOther" style="font-size:13px;font-weight:600;color:var(--primary);display:block;margin-bottom:6px;">
+                <span data-i18n="phPositionOther">Nyatakan jawatan anda</span> <span aria-hidden="true" style="color:var(--danger);">*</span>
+              </label>
+              <input type="text" id="positionOther" name="positionOther" class="input" maxlength="80" placeholder="Nyatakan jawatan anda" data-i18n-placeholder="phPositionOther" />
+              <span class="field-error" id="err-positionOther" role="alert"></span>
+            </div>
           </div>
 
           <div class="field full">
-            <label for="department">Shop / Department <span aria-hidden="true" style="color:var(--danger);">*</span></label>
+            <label for="department"><span data-i18n="labelDepartment">Shop / Jabatan</span> <span aria-hidden="true" style="color:var(--danger);">*</span></label>
             <select id="department" name="department" class="input" required>
-              <option value="">-- Select Shop / Department --</option>
+              <option value="" data-i18n="optSelectDept">-- Pilih Shop / Jabatan --</option>
             </select>
             <span class="field-error" id="err-department" role="alert"></span>
-            <span id="dept-test-notice" class="field-hint hidden" style="color:#8A5400;">
-              Temporary placeholder options active for preview until the official Shop / Department list is supplied.
-            </span>
+            <div class="other-specify-wrap hidden" id="department-other-wrap">
+              <label for="departmentOther" style="font-size:13px;font-weight:600;color:var(--primary);display:block;margin-bottom:6px;">
+                <span data-i18n="phDepartmentOther">Nyatakan Shop / Jabatan anda</span> <span aria-hidden="true" style="color:var(--danger);">*</span>
+              </label>
+              <input type="text" id="departmentOther" name="departmentOther" class="input" maxlength="80" placeholder="Nyatakan Shop / Jabatan anda" data-i18n-placeholder="phDepartmentOther" />
+              <span class="field-error" id="err-departmentOther" role="alert"></span>
+            </div>
           </div>
 
-          <!-- Shift Selection Cards (RoadQuest Vehicle-Card Pattern for A, B, N) -->
+          <!-- Syif Selection Cards (Syif A, Syif B, Syif N, G1, G2, G3, Others) -->
           <div class="field full">
-            <span class="field-legend" id="shift-group-label">Shift <span aria-hidden="true" style="color:var(--danger);">*</span></span>
+            <span class="field-legend" id="shift-group-label"><span data-i18n="labelShift">Syif</span> <span aria-hidden="true" style="color:var(--danger);">*</span></span>
             <input type="hidden" id="shift" name="shift" value="" />
-            <div class="vehicle-grid shift-grid-3" role="radiogroup" aria-labelledby="shift-group-label" id="shift-selector"></div>
+            <div class="shift-grid-v4" role="radiogroup" aria-labelledby="shift-group-label" id="shift-selector"></div>
             <span class="field-error" id="err-shift" role="alert"></span>
+            <div class="other-specify-wrap hidden" id="shift-other-wrap">
+              <label for="shiftOther" style="font-size:13px;font-weight:600;color:var(--primary);display:block;margin-bottom:6px;">
+                <span data-i18n="phShiftOther">Nyatakan syif anda (cth. Normal / Khas)</span> <span aria-hidden="true" style="color:var(--danger);">*</span>
+              </label>
+              <input type="text" id="shiftOther" name="shiftOther" class="input" maxlength="60" placeholder="Nyatakan syif anda (cth. Normal / Khas)" data-i18n-placeholder="phShiftOther" />
+              <span class="field-error" id="err-shiftOther" role="alert"></span>
+            </div>
           </div>
         </div>
 
         <div class="checkpoint-footer">
           <a href="index.html" class="btn btn-ghost">
             <span data-rq-icon="arrowLeft" data-rq-cls="icon icon-sm"></span>
-            Back
+            <span data-i18n="btnBack">Kembali</span>
           </a>
           <button type="submit" class="btn btn-primary btn-lg" id="details-next">
-            Begin 30 Checkpoints
+            <span data-i18n="btnBeginB">Terus ke Bahagian B</span>
             <span data-rq-icon="arrowRight" data-rq-cls="icon"></span>
           </button>
         </div>
       </form>
     </section>
 
-    <!-- SECTION B: 30-Checkpoint Behaviour Assessment -->
+    <!-- BAHAGIAN B: 30-Scenario Behaviour Survey -->
     <section id="step-questions" class="hidden" aria-live="polite">
       <div id="question-stage"></div>
     </section>
@@ -151,12 +182,12 @@
     <!-- PRE-SUBMISSION REVIEW -->
     <section id="step-review" class="card hidden" aria-live="polite">
       <div class="checkpoint-header">
-        <span class="badge">Final Review · Section B</span>
-        <span class="checkpoint-title-tag tabular" id="review-status-count">0 of 30 answered</span>
+        <span class="badge" data-i18n="surveyStageReview">Semakan Akhir · Bahagian B</span>
+        <span class="checkpoint-title-tag tabular" id="review-status-count">0 / 30</span>
       </div>
-      <h2 class="scenario-question" style="margin-bottom:8px;">Review your responses before submitting</h2>
-      <p style="font-size:14.5px;color:var(--text-muted);">
-        Click any checkpoint below to adjust your selection. All 30 questions must be completed before calculating your result.
+      <h2 class="scenario-question" style="margin-bottom:8px;" data-i18n="reviewHeading">Semak jawapan anda sebelum menghantar</h2>
+      <p style="font-size:14.5px;color:var(--text-muted);" data-i18n="reviewSub">
+        Klik mana-mana soalan di bawah untuk menukar jawapan. Semua 30 soalan wajib dijawab sebelum mengira keputusan Bahagian C.
       </p>
 
       <div id="review-missing-alert" class="alert alert-warn hidden" style="margin-top:14px;" role="alert"></div>
@@ -165,10 +196,10 @@
       <div class="checkpoint-footer">
         <button type="button" class="btn btn-outline" id="review-back">
           <span data-rq-icon="arrowLeft" data-rq-cls="icon icon-sm"></span>
-          Back to Checkpoint 30
+          <span data-i18n="reviewBackBtn">Kembali ke Soalan 30</span>
         </button>
         <button type="button" class="btn btn-primary btn-lg" id="questions-submit">
-          Submit Assessment
+          <span data-i18n="submitBtn">Hantar &amp; Lihat Keputusan</span>
           <span data-rq-icon="arrowRight" data-rq-cls="icon"></span>
         </button>
       </div>
@@ -177,7 +208,7 @@
 
   <footer class="site-footer" style="margin-top:32px;">
     <div class="container footer-inner">
-      <span style="font-size:13px;color:var(--text-muted);">RoadSense V3 · Internal Road Safety Program</span>
+      <span style="font-size:13px;color:var(--text-muted);">RoadSense V4 · Driver Behaviour &amp; Risk Profiling</span>
       <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer" class="netlify-badge">
         <span class="netlify-dot" aria-hidden="true"></span>
         Powered by Netlify
@@ -188,6 +219,8 @@
   <div id="toast-container" aria-live="assertive"></div>
 
   <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/logos.js"></script>
   <script src="js/scoring.js"></script>
   <script src="js/questionnaire.js"></script>
   <script src="js/database.js"></script>

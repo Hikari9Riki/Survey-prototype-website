@@ -1,13 +1,10 @@
 /* ============================================================================
- * RoadSense V2 — Data Persistence & API Abstraction Layer
+ * RoadSense V4 — Data Persistence & API Abstraction Layer
  *
  * Supports:
  * 1. Centralized backend via Netlify Functions (when deployed with Supabase/PostgreSQL)
  * 2. Local browser demonstration mode (localStorage) with strict separation
  *    between real/local submissions and synthetic demonstration data.
- *
- * Never claims centralized database collection is active when running in
- * localStorage demo mode.
  * ============================================================================ */
 
 (function (root) {
@@ -32,9 +29,9 @@
 
   function generateSubmissionId() {
     if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-      return 'RS2-' + crypto.randomUUID().slice(0, 8).toUpperCase();
+      return 'RS4-' + crypto.randomUUID().slice(0, 8).toUpperCase();
     }
-    return 'RS2-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    return 'RS4-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
   }
 
   function readJsonStorage(key, fallback) {
@@ -52,15 +49,6 @@
     localStorage.setItem(key, JSON.stringify(value));
   }
 
-  function getDepartmentLabel(deptId) {
-    const found = Config.departments.find(function (d) { return d.id === deptId; });
-    return found ? found.label : deptId;
-  }
-
-  /**
-   * Checks whether a submission token was already processed to prevent
-   * accidental duplicate submissions from double clicks or retries.
-   */
   function hasProcessedToken(token) {
     if (!token) return false;
     const tokens = readJsonStorage(Config.storageKeys.submittedTokens, {});
@@ -71,7 +59,6 @@
     if (!token) return;
     const tokens = readJsonStorage(Config.storageKeys.submittedTokens, {});
     tokens[token] = record.submissionId;
-    // Keep only latest 50 tokens
     const keys = Object.keys(tokens);
     if (keys.length > 50) {
       delete tokens[keys[0]];
@@ -79,13 +66,6 @@
     writeJsonStorage(Config.storageKeys.submittedTokens, tokens);
   }
 
-  /**
-   * Submit a completed assessment.
-   * - Validates Section A & Section B
-   * - Prevents duplicate submissions (in-flight lock + submissionToken)
-   * - Attempts centralized Netlify Function first if persistenceMode !== 'local'
-   * - Falls back cleanly to local demo mode if backend is not configured
-   */
   async function submitAssessment(payload) {
     if (activeSubmissionPromise) {
       return activeSubmissionPromise;
@@ -104,7 +84,6 @@
         throw new Error('This assessment has already been submitted.');
       }
 
-      // Attempt centralized backend API first when configured
       if (Config.persistenceMode !== 'local') {
         try {
           const apiRes = await fetch(Config.apiBasePath + '/submit-assessment', {
@@ -123,20 +102,18 @@
             saveLastResult(serverRecord);
             return serverRecord;
           }
-          // If persistenceMode is strictly 'api', do not silently fall back
           if (Config.persistenceMode === 'api') {
             const errBody = await apiRes.json().catch(function () { return {}; });
             throw new Error(errBody.error || 'Centralized submission failed (HTTP ' + apiRes.status + ').');
           }
         } catch (err) {
           if (Config.persistenceMode === 'api') throw err;
-          // Auto mode: fall through to local demo storage when backend is not running
         }
       }
 
-      // Local demo calculation & persistence
       const scoringKey = await loadScoringKey();
       const result = Scoring.calculateAssessment(payload.answers, scoringKey, Config);
+      const s = respondentCheck.sanitized;
 
       const record = {
         submissionId: generateSubmissionId(),
@@ -145,12 +122,17 @@
         isDemoData: false,
         storageMode: 'local-demo',
         respondent: {
-          fullName: respondentCheck.sanitized.fullName,
-          employeeId: respondentCheck.sanitized.employeeId,
-          department: respondentCheck.sanitized.department,
-          departmentLabel: getDepartmentLabel(respondentCheck.sanitized.department),
-          shift: respondentCheck.sanitized.shift,
-          phoneNumber: respondentCheck.sanitized.phoneNumber
+          fullName: s.fullName,
+          employeeId: s.employeeId,
+          position: s.position,
+          positionOther: s.positionOther,
+          positionLabel: s.positionLabel,
+          department: s.department,
+          departmentOther: s.departmentOther,
+          departmentLabel: s.departmentLabel,
+          shift: s.shift,
+          shiftOther: s.shiftOther,
+          shiftLabel: s.shiftLabel
         },
         questionnaireVersion: result.questionnaireVersion,
         scoringVersion: result.scoringVersion,
@@ -184,15 +166,10 @@
     }
   }
 
-  /**
-   * Stores the latest result in sessionStorage (avoids exposing employee PII in URLs).
-   */
   function saveLastResult(record) {
     try {
       sessionStorage.setItem(Config.storageKeys.lastResult, JSON.stringify(record));
-    } catch (_) {
-      // Fallback if sessionStorage is unavailable
-    }
+    } catch (_) {}
   }
 
   function getLastResult() {
@@ -204,10 +181,6 @@
     }
   }
 
-  /**
-   * Fetch all submissions for authorized admin dashboard.
-   * Supports separating real/local submissions from synthetic demo submissions.
-   */
   async function getSubmissions(options) {
     const opts = options || {};
     const includeDemo = Boolean(opts.includeDemo);
@@ -244,28 +217,25 @@
     };
   }
 
-  /**
-   * Generate realistic synthetic demonstration submissions stored separately
-   * in roadsense_v2_demo_submissions (never mixed into production records).
-   */
   async function loadSyntheticDemoData() {
     const scoringKey = await loadScoringKey();
-    const depts = Config.departments;
-    const shifts = ['A', 'B', 'N'];
+    const positions = Config.positions;
+    const departments = Config.departments;
+    const shifts = Config.shifts;
 
     const profiles = [
-      { name: 'Ahmad Faris bin Rahman', id: '001042', phone: '012-3401122', deptIdx: 0, shift: 'A', bias: 'high' },
-      { name: 'Nurul Huda binti Ismail', id: '001185', phone: '013-9823401', deptIdx: 1, shift: 'A', bias: 'high' },
-      { name: 'Mohd Khairul bin Salleh', id: '002019', phone: '019-4412908', deptIdx: 0, shift: 'B', bias: 'mid-high' },
-      { name: 'Siti Aishah binti Razak', id: '002314', phone: '017-6520194', deptIdx: 2, shift: 'B', bias: 'mid-high' },
-      { name: 'Rajesh Kumar a/l Subramaniam', id: '003088', phone: '016-2298741', deptIdx: 3, shift: 'N', bias: 'mid' },
-      { name: 'Tan Wei Ming', id: '003412', phone: '011-28491023', deptIdx: 1, shift: 'N', bias: 'mid' },
-      { name: 'Muhammad Haziq bin Zulkifli', id: '004120', phone: '014-7781209', deptIdx: 2, shift: 'A', bias: 'mid-low' },
-      { name: 'Lim Jia Yi', id: '004509', phone: '018-3329044', deptIdx: 3, shift: 'B', bias: 'low' },
-      { name: 'Zainal Abidin bin Yusof', id: '005003', phone: '012-8876512', deptIdx: 0, shift: 'N', bias: 'mid-low' },
-      { name: 'Fatin Nabila binti Omar', id: '005290', phone: '019-5501928', deptIdx: 1, shift: 'A', bias: 'high' },
-      { name: 'Suresh a/l Raman', id: '006011', phone: '016-7102845', deptIdx: 3, shift: 'B', bias: 'mid' },
-      { name: 'Amirul Hakim bin Azman', id: '006477', phone: '013-4091182', deptIdx: 2, shift: 'N', bias: 'very-low' }
+      { name: 'Ahmad Faris bin Rahman', id: '001042', posId: 'SUPERVISOR', deptId: 'PRESS', shiftCode: 'SYIF_A', bias: 'high' },
+      { name: 'Nurul Huda binti Ismail', id: '001185', posId: 'EXEC_ENGINEER', deptId: 'SHE', shiftCode: 'G1', bias: 'high' },
+      { name: 'Mohd Khairul bin Salleh', id: '002019', posId: 'TEAM_LEADER', deptId: 'BODY', shiftCode: 'SYIF_B', bias: 'mid-high' },
+      { name: 'Siti Aishah binti Razak', id: '002314', posId: 'TECHNICIAN', deptId: 'PAINT_BUMPER', shiftCode: 'SYIF_B', bias: 'mid-high' },
+      { name: 'Rajesh Kumar a/l Subramaniam', id: '003088', posId: 'TM_NON_EXEC', deptId: 'LOGISTICS', shiftCode: 'SYIF_N', bias: 'mid' },
+      { name: 'Tan Wei Ming', id: '003412', posId: 'ENG_TECH_LEADER_SNR_ENG', deptId: 'ENGINE', shiftCode: 'G2', bias: 'mid' },
+      { name: 'Muhammad Haziq bin Zulkifli', id: '004120', posId: 'TM_NON_EXEC', deptId: 'ASSY', shiftCode: 'SYIF_A', bias: 'mid-low' },
+      { name: 'Lim Jia Yi', id: '004509', posId: 'ASST_MANAGER', deptId: 'VQC', shiftCode: 'G3', bias: 'low' },
+      { name: 'Zainal Abidin bin Yusof', id: '005003', posId: 'TEAM_LEADER', deptId: 'MTAD', shiftCode: 'SYIF_N', bias: 'mid-low' },
+      { name: 'Fatin Nabila binti Omar', id: '005290', posId: 'EXEC_ENGINEER', deptId: 'HR', shiftCode: 'G1', bias: 'high' },
+      { name: 'Suresh a/l Raman', id: '006011', posId: 'TECHNICIAN', deptId: 'RND', shiftCode: 'OTHERS', shiftOther: 'Normal Day', bias: 'mid-high' },
+      { name: 'Amirul Hakim bin Azman', id: '006477', posId: 'TM_NON_EXEC', deptId: 'PPC_PCD', shiftCode: 'SYIF_N', bias: 'very-low' }
     ];
 
     function pickAnswerForBias(qScores, bias, seed) {
@@ -286,7 +256,11 @@
         answers[String(q)] = pickAnswerForBias(qScores, p.bias, idx * 7 + q);
       }
       const res = Scoring.calculateAssessment(answers, scoringKey, Config);
-      const dept = depts[p.deptIdx % depts.length];
+      const posObj = positions.find(function (x) { return x.id === p.posId; }) || positions[0];
+      const deptObj = departments.find(function (x) { return x.id === p.deptId; }) || departments[0];
+      const shiftObj = shifts.find(function (x) { return x.code === p.shiftCode; }) || shifts[0];
+      const shiftLabel = shiftObj.isOther && p.shiftOther ? 'Others: ' + p.shiftOther : shiftObj.label;
+
       return {
         submissionId: 'DEMO-' + String(idx + 1).padStart(3, '0'),
         submittedAt: new Date(now - (idx + 1) * 3600 * 1000 * 5).toISOString(),
@@ -295,10 +269,15 @@
         respondent: {
           fullName: p.name,
           employeeId: p.id,
-          department: dept.id,
-          departmentLabel: dept.label,
-          shift: p.shift || shifts[idx % 3],
-          phoneNumber: p.phone
+          position: posObj.id,
+          positionOther: '',
+          positionLabel: posObj.label,
+          department: deptObj.id,
+          departmentOther: '',
+          departmentLabel: deptObj.label,
+          shift: shiftObj.code,
+          shiftOther: p.shiftOther || '',
+          shiftLabel: shiftLabel
         },
         questionnaireVersion: res.questionnaireVersion,
         scoringVersion: res.scoringVersion,

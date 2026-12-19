@@ -1,7 +1,7 @@
 /* ============================================================================
- * RoadSense V2 — Netlify Function: Submit Assessment
+ * RoadSense V4 — Netlify Function: Submit Assessment
  *
- * Validates Section A & Section B server-side, computes scores using the
+ * Validates Bahagian A & B server-side, computes scores using the
  * private data/scoring-key.json, prevents duplicate submissions via
  * submission_token, and inserts into Supabase PostgreSQL.
  * ============================================================================ */
@@ -52,21 +52,25 @@ exports.handler = async function (event) {
     return { statusCode: 400, body: JSON.stringify({ error: err.message }) };
   }
 
-  const submissionId = 'RS2-' + crypto.randomUUID().slice(0, 8).toUpperCase();
+  const s = respCheck.sanitized;
+  const submissionId = 'RS4-' + crypto.randomUUID().slice(0, 8).toUpperCase();
   const submittedAt = new Date().toISOString();
-  const deptObj = Config.departments.find(function (d) { return d.id === respCheck.sanitized.department; });
-  const deptLabel = deptObj ? deptObj.label : respCheck.sanitized.department;
 
   const dbRow = {
     submission_id: submissionId,
     submission_token: body.submissionToken || null,
     submitted_at: submittedAt,
-    full_name: respCheck.sanitized.fullName,
-    employee_id: respCheck.sanitized.employeeId,
-    department: respCheck.sanitized.department,
-    department_label: deptLabel,
-    shift: respCheck.sanitized.shift,
-    phone_number: respCheck.sanitized.phoneNumber,
+    full_name: s.fullName,
+    employee_id: s.employeeId,
+    position: s.position,
+    position_other: s.positionOther || null,
+    position_label: s.positionLabel,
+    department: s.department,
+    department_other: s.departmentOther || null,
+    department_label: s.departmentLabel,
+    shift: s.shift,
+    shift_other: s.shiftOther || null,
+    shift_label: s.shiftLabel,
     questionnaire_version: result.questionnaireVersion,
     scoring_version: result.scoringVersion,
     answers: result.answers,
@@ -82,7 +86,7 @@ exports.handler = async function (event) {
     trigger_analysis: result.triggerAnalysis
   };
 
-  const insertRes = await fetch(supabaseUrl.replace(/\/+$/, '') + '/rest/v1/roadsense_v2_assessments', {
+  const insertRes = await fetch(supabaseUrl.replace(/\/+$/, '') + '/rest/v1/roadsense_v4_assessments', {
     method: 'POST',
     headers: {
       apikey: supabaseKey,
@@ -109,14 +113,7 @@ exports.handler = async function (event) {
       submittedAt: submittedAt,
       storageMode: 'centralized-api',
       isDemoData: false,
-      respondent: {
-        fullName: respCheck.sanitized.fullName,
-        employeeId: respCheck.sanitized.employeeId,
-        department: respCheck.sanitized.department,
-        departmentLabel: deptLabel,
-        shift: respCheck.sanitized.shift,
-        phoneNumber: respCheck.sanitized.phoneNumber
-      },
+      respondent: s,
       questionnaireVersion: result.questionnaireVersion,
       scoringVersion: result.scoringVersion,
       answers: result.answers,

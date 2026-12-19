@@ -1,45 +1,50 @@
-# RoadSense V3 — Driver & Operator Behaviour Assessment (RoadQuest Edition)
+# RoadSense V4 — Driver Behaviour & Risk Profiling
 
-Internal staff Driver & Operator Behaviour Assessment System built for the department-level **Road Safety Program**, using the client-confirmed **RoadQuest** warm-editorial checkpoint journey design (`Survey-prototype-website/roadquest/`) while keeping Version 1 (`Survey-prototype-website/`) and Version 2 (`RoadSense-V2/`) preserved untouched.
+Version 4 standalone staff assessment system (**Driver Behaviour & Risk Profiling**) cloned from `RoadSense-V3` (which remains preserved untouched).
 
 ---
 
 ## Running Locally
 
-Serve `RoadSense-V3/` with any local HTTP server:
+Serve `RoadSense-V4/` with any local HTTP server:
 
 ```powershell
-cd "E:\Project\antigravity\Driver survey\RoadSense-V3"
+cd "E:\project\antigravity\Driver survey\RoadSense-V4"
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-Then open:
+Open:
 - **Landing Page:** `http://localhost:8080/index.html`
-- **Staff Assessment (Sections A & B):** `http://localhost:8080/survey.html`
+- **Staff Survey (Bahagian A & B):** `http://localhost:8080/survey.html`
 - **Admin Login:** `http://localhost:8080/admin-login.html`
   - Local preview credentials (demo mode only, disabled in production): `demo-admin` / `demo-preview`
 
-### Running Automated Scoring Tests
+### Running Automated Tests
 ```powershell
 node tests/scoring.test.mjs
 ```
 
 ---
 
-## Key Features
-- **RoadQuest Visual Design Preserved:** Warm cream (`#F8F7F2`), forest green (`#183D36`), warm amber (`#FFB648`), `Plus Jakarta Sans` + `DM Sans`, animated Malaysian road landscape, moving checkpoint vehicle, animated 5-segment SVG donut chart, privacy-safe PNG result card, and clean light-mode SaaS admin dashboard with slide-out side drawer.
-- **Section A:** Full Name, Employee ID (string), Phone Number (string), Shop / Department dropdown (centralized config with `[TEST DATA]` guard), Shift selection cards (`A`, `B`, `N`).
-- **Section B:** All 30 verbatim Excel workplace scenarios with RoadQuest SVG illustrations, moving road vehicle progress bar, expandable 30-checkpoint navigator, pre-submission review, and zero score disclosure during the assessment.
-- **Verified Scoring Engine (`js/scoring.js`):** Exact Excel lookup (`D=5, S=4, T=3, R=2, H=1`; max 150), provisional 5-band classification, Excel intervention guide, and independent 10-group Behaviour Trigger Analysis.
-- **Admin Portal:** Username/password auth (Google Sign-In removed), protected dashboard, KPIs, provisional classification & 10-trigger analytics, shift donut, department summary, searchable/filterable table, 30-question side drawer inspector, 4-sheet SheetJS `.xlsx` export with formula-injection protection, privacy-safe printable report, and QR code access with PNG download & printable poster.
-- **Centralized Backend Ready:** Includes `data/schema.sql`, `netlify.toml`, `.env.example`, and `netlify/functions/` (`admin-login.js`, `submit-assessment.js`, `get-submissions.js`).
+## Uploading Brand Logos (`icon/`)
+
+Place your logo image files inside [icon/](icon/) using these filenames:
+- `logo1.png` *(or `.svg` / `.webp` / `.jpg` / `.jpeg`)* — **Main logo** (primary header brand, PNG result card, QR poster)
+- `logo2.*` & `logo3.*` — **Sub-logos** (smaller secondary logos beside `logo1` and on the QR poster)
+
+`js/logos.js` automatically detects uploaded files on page reload and falls back gracefully to the built-in vector mark if not yet uploaded.
 
 ---
 
-## Documentation
-- [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)
-- [docs/SCORING_AUDIT.md](docs/SCORING_AUDIT.md)
-- [docs/PENDING_REQUIREMENTS.md](docs/PENDING_REQUIREMENTS.md)
-- [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md)
-- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
-- [docs/TEST_REPORT.md](docs/TEST_REPORT.md)
+## Key Updates in Version 4
+- **Survey Title & Intro:** `Driver Behaviour & Risk Profiling` featuring the Bahasa Melayu intro (*KENALI KARAKTER ANDA SEBAGAI PEMANDU / PENUNGGANG MOTOSIKAL*) on `index.html` and `survey.html`.
+- **Language Auto-Detection & Toggle (`BM | EN`):** Automatically defaults to the questionnaire's language (`ms` when questions are in Bahasa Melayu, `en` otherwise) while allowing instant `BM` / `EN` switching across all pages.
+- **Bahagian A (`Maklumat Pekerja`):**
+  - `Nama`, `No. ID` (leading zeros preserved)
+  - `Jawatan` (10 options + `Others` free-text input)
+  - `Syif` (7 options: `Syif A`, `Syif B`, `Syif N`, `G1`, `G2`, `G3`, `Others` + free-text input)
+  - `Shop / Jabatan` (31 official options + `Others` free-text input)
+  - Phone Number removed
+- **Bahagian B & C:**
+  - All 30 scenarios in BM and EN
+  - 4 Driver Profiles (`126–150` **DEFENSIVE DRIVER**, `105–125` **RULE-COMPLIANT DRIVER**, `84–104` **DISTRACTED / REACTIVE DRIVER**, `0–83` **RISK-TAKER DRIVER**) with full 1–4 Legend displayed on `result.html`, `index.html`, and `admin-dashboard.html`.

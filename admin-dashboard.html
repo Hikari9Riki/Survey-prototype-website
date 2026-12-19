@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Analytics Dashboard — RoadSense V3</title>
+  <title>Analytics Dashboard — Driver Behaviour &amp; Risk Profiling (V4)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/roadquest.css" />
 </head>
 <body class="dashboard-body">
-  <!-- Top Bar (RoadQuest Clean Light-Mode SaaS) -->
   <header class="topbar no-print">
     <div style="padding:0 20px;" class="topbar-inner">
       <div style="display:flex;align-items:center;gap:12px;">
@@ -20,26 +19,31 @@
         <button type="button" class="btn btn-ghost btn-sm desktop-collapse-btn" id="sidebar-collapse-btn" aria-label="Collapse sidebar" title="Collapse sidebar">
           <span data-rq-icon="panelLeft" data-rq-cls="icon"></span>
         </button>
-        <a href="index.html" class="brand" aria-label="RoadSense V3 Home">
+        <a href="index.html" class="brand" aria-label="Driver Behaviour &amp; Risk Profiling Home">
           <span class="brand-mark" data-rq-icon="brand"></span>
-          <span>RoadSense</span>
-          <span class="brand-tag">Analytics</span>
+          <img class="brand-logo-main hidden" data-logo-slot="main" alt="" />
+          <span class="brand-sub-logos hidden" data-logo-slot="sub-wrap"></span>
+          <span data-i18n="brandName">Driver Behaviour &amp; Risk Profiling</span>
+          <span class="brand-tag" data-i18n="brandTagAnalytics">Analitik</span>
         </a>
       </div>
 
       <div class="topbar-links">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="ms" aria-pressed="true">BM</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
         <span class="badge badge-amber" id="storage-mode-badge">Local Demo Storage</span>
         <span id="admin-identity" style="font-size:13.5px;color:var(--text-muted);font-weight:600;"></span>
         <button type="button" class="btn btn-outline btn-sm" id="logout-btn">
           <span data-rq-icon="logout" data-rq-cls="icon icon-sm"></span>
-          Logout
+          <span data-i18n="dashLogout">Log Keluar</span>
         </button>
       </div>
     </div>
   </header>
 
   <div class="dashboard-shell" id="dashboard-shell">
-    <!-- Collapsible Sidebar (Preserved from RoadQuest) -->
     <aside class="dash-sidebar no-print" id="dash-sidebar" aria-label="Dashboard navigation">
       <div class="dash-nav-group-label">Analytics</div>
       <button type="button" class="dash-nav-btn active" data-view="summary" title="Summary Overview">
@@ -74,9 +78,9 @@
       </button>
 
       <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px;">
-        <a href="survey.html" class="dash-nav-btn" title="Open Public Assessment">
+        <a href="survey.html" class="dash-nav-btn" title="Open Public Survey">
           <span data-rq-icon="compass" data-rq-cls="icon"></span>
-          <span class="dash-nav-text">Public Assessment</span>
+          <span class="dash-nav-text">Public Survey</span>
         </a>
         <div class="dash-nav-text" style="padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);font-size:12px;color:var(--text-muted);">
           <strong style="color:var(--primary);display:block;margin-bottom:3px;" id="sidebar-storage-title">Local Demo Storage</strong>
@@ -91,29 +95,27 @@
       </div>
     </aside>
 
-    <!-- Main Workspace -->
     <main class="dash-main">
       <div class="dash-header no-print">
         <div>
           <h1 id="view-title" style="font-size:26px;color:var(--primary);">Summary Overview</h1>
           <p id="view-subtitle" style="font-size:14px;color:var(--text-muted);margin-top:2px;">
-            Road Safety Program — Driver &amp; Operator Behaviour Assessment analytics.
+            Driver Behaviour &amp; Risk Profiling — Road Safety Program analytics.
           </p>
         </div>
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" class="btn btn-outline btn-sm" id="print-quick-btn">
             <span data-rq-icon="printer" data-rq-cls="icon icon-sm"></span>
-            Print Report
+            <span data-i18n="dashPrint">Cetak Laporan</span>
           </button>
           <button type="button" class="btn btn-primary btn-sm" id="export-xlsx-btn">
             <span data-rq-icon="download" data-rq-cls="icon icon-sm"></span>
-            Export Excel (4 Sheets)
+            <span data-i18n="dashExport">Eksport Excel (4 Helaian)</span>
           </button>
         </div>
       </div>
 
-      <!-- Demo Separation Notice -->
       <div id="demo-active-banner" class="alert alert-warn no-print hidden" style="margin-bottom:18px;">
         <span data-rq-icon="info" data-rq-cls="icon icon-sm" style="margin-top:2px;"></span>
         <span><strong>Synthetic Demo Data Included:</strong> Demonstration records are currently shown alongside local submissions. Click <em>Hide Demo Data</em> in the sidebar to view only real submissions.</span>
@@ -124,7 +126,7 @@
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-head">
-              <span>Completed Assessments</span>
+              <span>Completed Surveys</span>
               <span class="kpi-icon" data-rq-icon="users" data-rq-cls="icon icon-sm"></span>
             </div>
             <div class="kpi-value tabular" id="stat-total">0</div>
@@ -151,7 +153,7 @@
 
           <div class="kpi-card">
             <div class="kpi-head">
-              <span>Defensive &amp; Safety-Conscious</span>
+              <span>Defensive &amp; Rule-Compliant</span>
               <span class="kpi-icon" data-rq-icon="defensive" data-rq-cls="icon icon-sm"></span>
             </div>
             <div class="kpi-value tabular" id="stat-safe-share">—</div>
@@ -164,45 +166,73 @@
           <span>No assessment responses yet. Click <strong>Generate Synthetic Demo</strong> in the sidebar or complete <a href="survey.html" style="text-decoration:underline;font-weight:600;">survey.html</a> to populate analytics.</span>
         </div>
 
-        <!-- Row 1: Provisional 5-Band Distribution + Shift Breakdown Donut -->
+        <!-- Row 1: 4 Driver Profiles Distribution + 7-Shift Breakdown Donut -->
         <div class="charts-grid">
           <div class="dash-card">
-            <h2 class="dash-card-title">Behaviour Classification Distribution (Provisional)</h2>
-            <p class="dash-card-sub">Count and percentage of staff across the 5 Excel workbook score bands.</p>
+            <h2 class="dash-card-title">Driver Profile Distribution (4 Categories)</h2>
+            <p class="dash-card-sub">Count and percentage across Defensive, Rule-Compliant, Distracted/Reactive, and Risk-Taker profiles.</p>
             <div id="classification-bars" class="breakdown-list"></div>
           </div>
 
           <div class="dash-card">
-            <h2 class="dash-card-title">Shift-Level Summary (A, B, N)</h2>
-            <p class="dash-card-sub">Distribution and mean score by operational shift.</p>
+            <h2 class="dash-card-title">Syif / Shift Summary</h2>
+            <p class="dash-card-sub">Distribution and mean score across Syif A, Syif B, Syif N, G1, G2, G3, and Others.</p>
             <div id="shift-donut-wrap" class="mini-donut-wrap"></div>
           </div>
         </div>
 
-        <!-- Row 2: 10-Group Behaviour Trigger Analysis -->
+        <!-- Row 2: 4-Profile Legend Reference -->
+        <div class="dash-card" style="margin-bottom:20px;">
+          <h2 class="dash-card-title">Legenda Profil Pemandu (1–4 Reference)</h2>
+          <p class="dash-card-sub">Behavioural descriptors across the four Driver Behaviour &amp; Risk Profiling categories.</p>
+          <div id="dash-legend-grid" class="legend-grid-4"></div>
+        </div>
+
+        <!-- Row 3: 10-Group Behaviour Trigger Analysis -->
         <div class="dash-card" style="margin-bottom:20px;">
           <h2 class="dash-card-title">Average Behaviour Trigger Analysis (10 Groups)</h2>
-          <p class="dash-card-sub">Mean score and percentage across all 10 trigger categories defined in the workbook Dashboard.</p>
+          <p class="dash-card-sub">Mean score and percentage across all 10 trigger categories.</p>
           <div id="trigger-summary-bars" class="trigger-grid-2"></div>
         </div>
 
-        <!-- Row 3: Department-Level Summary -->
-        <div class="dash-card">
-          <h2 class="dash-card-title">Department-Level Assessment Summary</h2>
-          <p class="dash-card-sub">Submission count, share, and average score per Shop / Department.</p>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Shop / Department</th>
-                  <th>Respondents</th>
-                  <th>Share</th>
-                  <th>Avg Score (/150)</th>
-                  <th>Avg %</th>
-                </tr>
-              </thead>
-              <tbody id="dept-summary-body"></tbody>
-            </table>
+        <!-- Row 4: Department & Position Summaries -->
+        <div class="charts-grid-even">
+          <div class="dash-card">
+            <h2 class="dash-card-title">Shop / Jabatan Summary</h2>
+            <p class="dash-card-sub">Submission count, share, and average score per Shop / Department.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Shop / Jabatan</th>
+                    <th>Respondents</th>
+                    <th>Share</th>
+                    <th>Avg Score (/150)</th>
+                    <th>Avg %</th>
+                  </tr>
+                </thead>
+                <tbody id="dept-summary-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <h2 class="dash-card-title">Jawatan / Position Summary</h2>
+            <p class="dash-card-sub">Submission count, share, and average score per Jawatan.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Jawatan</th>
+                    <th>Respondents</th>
+                    <th>Share</th>
+                    <th>Avg Score (/150)</th>
+                    <th>Avg %</th>
+                  </tr>
+                </thead>
+                <tbody id="pos-summary-body"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -215,20 +245,20 @@
               type="search"
               id="table-search"
               class="input table-search"
-              placeholder="Search by name, employee ID, phone, or department..."
+              placeholder="Search Nama, No. ID, Jawatan, Shop / Jabatan, Syif..."
               aria-label="Search respondents"
             />
             <select id="filter-dept" class="filter-select" aria-label="Filter by department">
-              <option value="">All Departments</option>
+              <option value="">All Shop / Jabatan</option>
+            </select>
+            <select id="filter-pos" class="filter-select" aria-label="Filter by position">
+              <option value="">All Jawatan</option>
             </select>
             <select id="filter-shift" class="filter-select" aria-label="Filter by shift">
-              <option value="">All Shifts</option>
-              <option value="A">Shift A</option>
-              <option value="B">Shift B</option>
-              <option value="N">Shift N</option>
+              <option value="">All Syif</option>
             </select>
-            <select id="filter-class" class="filter-select" aria-label="Filter by classification">
-              <option value="">All Classifications</option>
+            <select id="filter-class" class="filter-select" aria-label="Filter by profile">
+              <option value="">All Driver Profiles</option>
             </select>
           </div>
 
@@ -236,14 +266,14 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Full Name</th>
-                  <th>Employee ID</th>
-                  <th>Shop / Department</th>
-                  <th>Shift</th>
-                  <th>Phone</th>
-                  <th>Score</th>
+                  <th>Nama</th>
+                  <th>No. ID</th>
+                  <th>Jawatan</th>
+                  <th>Shop / Jabatan</th>
+                  <th>Syif</th>
+                  <th>Skor</th>
                   <th>%</th>
-                  <th>Classification</th>
+                  <th>Profil</th>
                   <th>Submitted</th>
                   <th>Inspect</th>
                 </tr>
@@ -262,10 +292,10 @@
       <section id="view-qrcode" class="hidden no-print">
         <div class="charts-grid-even">
           <div class="dash-card">
-            <h2 class="dash-card-title">Staff Assessment QR Code</h2>
-            <p class="dash-card-sub">Scans directly to the respondent assessment page (never the admin portal).</p>
+            <h2 class="dash-card-title">Staff Survey QR Code</h2>
+            <p class="dash-card-sub">Scans directly to the respondent survey page (never the admin portal).</p>
             <div class="qr-card-wrap">
-              <div class="qr-canvas-box" id="qr-code-container" aria-label="QR Code for RoadSense V3 Survey"></div>
+              <div class="qr-canvas-box" id="qr-code-container" aria-label="QR Code for Driver Behaviour &amp; Risk Profiling"></div>
               <div class="qr-url-pill" id="qr-active-url"></div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
                 <button type="button" class="btn btn-primary btn-sm" id="qr-download-btn">
@@ -284,10 +314,10 @@
             <h2 class="dash-card-title">Deployment URL Configuration</h2>
             <p class="dash-card-sub">Update once the confirmed Netlify URL is ready.</p>
             <p style="font-size:14px;color:var(--text-muted);line-height:1.65;margin-bottom:16px;">
-              By default, the QR code uses <code>deploymentUrl</code> from <code>js/config.js</code> or the active browser address. Preview a custom Netlify assessment URL below before saving it in <code>js/config.js</code>.
+              By default, the QR code uses <code>deploymentUrl</code> from <code>js/config.js</code> or the active browser address. Preview a custom Netlify URL below before saving it in <code>js/config.js</code>.
             </p>
             <div class="field" style="margin-bottom:14px;">
-              <label for="qr-url-input">Respondent Assessment URL</label>
+              <label for="qr-url-input">Respondent Survey URL</label>
               <input type="url" id="qr-url-input" class="input" placeholder="https://your-site.netlify.app/survey.html" />
             </div>
             <button type="button" class="btn btn-outline btn-sm" id="qr-update-btn">Update QR Preview</button>
@@ -318,7 +348,7 @@
     </main>
   </div>
 
-  <!-- Respondent Detail Side Drawer (Preserved RoadQuest Drawer Pattern) -->
+  <!-- Respondent Detail Side Drawer -->
   <div class="drawer-overlay no-print" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-name">
     <div class="drawer-panel" style="width:min(680px, 100vw);">
       <div class="modal-header">
@@ -334,11 +364,12 @@
 
   <div id="toast-container" class="no-print" aria-live="assertive"></div>
 
-  <!-- SheetJS (4-Sheet Excel Export) & QRCode.js -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/logos.js"></script>
   <script src="js/scoring.js"></script>
   <script src="js/questionnaire.js"></script>
   <script src="js/database.js"></script>

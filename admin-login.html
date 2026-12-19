@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Login — RoadSense V3</title>
+  <title>Admin Login — Driver Behaviour &amp; Risk Profiling (V4)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -12,15 +12,21 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="index.html" class="brand" aria-label="RoadSense V3 Home">
+      <a href="index.html" class="brand" aria-label="Driver Behaviour &amp; Risk Profiling Home">
         <span class="brand-mark" data-rq-icon="brand"></span>
-        <span>RoadSense</span>
-        <span class="brand-tag">Admin</span>
+        <img class="brand-logo-main hidden" data-logo-slot="main" alt="" />
+        <span class="brand-sub-logos hidden" data-logo-slot="sub-wrap"></span>
+        <span data-i18n="brandName">Driver Behaviour &amp; Risk Profiling</span>
+        <span class="brand-tag" data-i18n="brandTagAdmin">Admin</span>
       </a>
       <nav class="topbar-links" aria-label="Navigation">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="ms" aria-pressed="true">BM</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
         <a href="index.html" class="btn btn-ghost btn-sm">
           <span data-rq-icon="home" data-rq-cls="icon icon-sm"></span>
-          Home
+          <span data-i18n="navHome">Utama</span>
         </a>
       </nav>
     </div>
@@ -32,9 +38,9 @@
         <div style="width:48px;height:48px;border-radius:14px;background:var(--surface-mint);color:var(--primary);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;">
           <span data-rq-icon="lock" data-rq-cls="icon icon-md"></span>
         </div>
-        <h1 id="login-heading" style="font-size:24px;color:var(--primary);">Admin Portal Sign In</h1>
-        <p style="font-size:14px;color:var(--text-muted);margin-top:6px;">
-          Enter your administrator username and password to review Road Safety Program assessments and exports.
+        <h1 id="login-heading" style="font-size:24px;color:var(--primary);" data-i18n="loginHeading">Log Masuk Portal Admin</h1>
+        <p style="font-size:14px;color:var(--text-muted);margin-top:6px;" data-i18n="loginSub">
+          Masukkan nama pengguna dan kata laluan pentadbir untuk melihat analitik Driver Behaviour &amp; Risk Profiling.
         </p>
       </div>
 
@@ -73,7 +79,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">
-          Sign In to Dashboard
+          <span data-i18n="loginBtn">Log Masuk ke Dashboard</span>
           <span data-rq-icon="arrowRight" data-rq-cls="icon icon-sm"></span>
         </button>
       </form>
@@ -87,7 +93,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span style="font-size:13px;color:var(--text-muted);">RoadSense V3 · Internal Road Safety Program</span>
+      <span style="font-size:13px;color:var(--text-muted);">RoadSense V4 · Driver Behaviour &amp; Risk Profiling</span>
       <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer" class="netlify-badge">
         <span class="netlify-dot" aria-hidden="true"></span>
         Powered by Netlify
@@ -96,6 +102,8 @@
   </footer>
 
   <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/logos.js"></script>
   <script src="js/illustrations.js"></script>
   <script src="js/auth.js"></script>
 </body>
